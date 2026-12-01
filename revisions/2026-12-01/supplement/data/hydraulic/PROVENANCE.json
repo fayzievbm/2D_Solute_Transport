@@ -1,0 +1,61 @@
+{
+  "accepted_evidence_sha256": "17c5b2e5cc678d20a4ca7c8b0d687b46f9c085e0387890b0fc35386552241f85",
+  "source_files": {
+    "runs/adi_kinetic_extension_v1/reference_L2_dt2_v1/B_snapshots.npz": "d7a87cf6ad303bef7333bbf0fb9588629484114b65be7554ab3c00db27eb0df3",
+    "runs/adi_kinetic_extension_v1/controls_L2_dt2_recovery01_v1/S_snapshots.npz": "d49d0861b8a49e8c76639ae83fe82a97617cf7853ee2070b938fd7585a744602",
+    "runs/adi_kinetic_extension_v1/controls_L2_dt2_recovery01_v1/SM_snapshots.npz": "4b777d8e571db0f7ec147eab63e25056bcf490f675c1f0367c325c2bd46cdaba"
+  },
+  "snapshot_time_s": 54000.0,
+  "common_reference_concentration": 0.01,
+  "all_cases_same_production_grid": true,
+  "cuts": {
+    "longitudinal_y_m": 0.4,
+    "transverse_x_m": 0.05,
+    "longitudinal_window_m": [
+      0.0,
+      2.0
+    ],
+    "transverse_window_m": [
+      0.0,
+      0.8
+    ]
+  },
+  "profile_values_equal_exact_native_node_lines": true,
+  "no_clipping_or_smoothing": true,
+  "all_exported_array_readbacks_bitwise_equal": true,
+  "archive_sha256": "0b19ca1ad7925ff119c02b2c0ffb3f9ed8e5b1c056e0a39a2955836b36b47d56",
+  "statistics": {
+    "B": {
+      "domain_c_min": 8.127094371910303e-147,
+      "domain_c_max": 0.009948347102071863,
+      "longitudinal_peak_c_over_c0": 0.9948347102071863,
+      "transverse_peak_c_over_c0": 0.7139557019984675,
+      "c_at_005_mid_over_c0": 0.7139557019984675
+    },
+    "S": {
+      "domain_c_min": 1.672644696663934e-147,
+      "domain_c_max": 0.009946963466152505,
+      "longitudinal_peak_c_over_c0": 0.9946963466152505,
+      "transverse_peak_c_over_c0": 0.7082898310978052,
+      "c_at_005_mid_over_c0": 0.7082898310978052
+    },
+    "SM": {
+      "domain_c_min": 2.1103343444069008e-147,
+      "domain_c_max": 0.0101945904549872,
+      "longitudinal_peak_c_over_c0": 1.01945904549872,
+      "transverse_peak_c_over_c0": 0.7269648369994727,
+      "c_at_005_mid_over_c0": 0.7269648369994727
+    }
+  },
+  "max_profile_absolute_difference_over_c0": {
+    "S": {
+      "longitudinal": 0.007327085231651452,
+      "transverse": 0.0072826690299445
+    },
+    "SM": {
+      "longitudinal": 0.024624335291533773,
+      "transverse": 0.01300913500100519
+    }
+  },
+  "no_PDE_simulations_run": true
+}

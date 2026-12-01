@@ -1,5 +1,5 @@
 {
-  "version": "20261130-v2",
+  "version": "20261201-v3",
   "scientific_source_manifest_sha256": "0261ea9ac9025875a4f7cc73babd4c6c6d3cdc007af76d67f136601c5a7a49af",
   "accepted_evidence_sha256": "17c5b2e5cc678d20a4ca7c8b0d687b46f9c085e0387890b0fc35386552241f85",
   "all_inputs_checked_before_export": true,
@@ -20,5 +20,12 @@
     19,
     20
   ],
-  "updated_utc": "2026-11-30T18:48:49.017597+00:00"
+  "updated_utc": "2026-12-01T03:34:04.312896+00:00",
+  "previous_version": "20261130-v2",
+  "figures": 21,
+  "hydraulic_profile_figure": 21,
+  "hydraulic_profile_table": "S7",
+  "hydraulic_profile_native_lines_bitwise_verified": true,
+  "repository_release": "v2026.12.01.1",
+  "original_full_results_release": "v2026.12.01"
 }

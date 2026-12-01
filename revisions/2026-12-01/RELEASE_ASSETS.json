@@ -1,6 +1,6 @@
 {
-  "tag": "v2026.12.01",
-  "url": "https://github.com/fayzievbm/2D_Solute_Transport/releases/tag/v2026.12.01",
+  "tag": "v2026.12.01.1",
+  "url": "https://github.com/fayzievbm/2D_Solute_Transport/releases/tag/v2026.12.01.1",
   "assets": [
     {
       "name": "reference_L1_dt2_v1_v2026.12.01.zip",
@@ -59,22 +59,24 @@
       "url": "https://github.com/fayzievbm/2D_Solute_Transport/releases/download/v2026.12.01/verification_reference_BVI_L3_dt2_recovery01_v1_v2026.12.01.zip"
     },
     {
-      "name": "Supplementary_Code_and_Data_20261130_v2.zip",
-      "bytes": 102166001,
-      "sha256": "e749a8f084ad42508e9db0fd1e4019f7e5286e6d96d183b418642e04cde09fd4",
-      "url": "https://github.com/fayzievbm/2D_Solute_Transport/releases/download/v2026.12.01/Supplementary_Code_and_Data_20261130_v2.zip"
-    },
-    {
-      "name": "Sagdullaev_2026_Restored_Figures.zip",
-      "bytes": 5743358,
-      "sha256": "21f325829b554cbb77c51e4a241c7f24e6fde24187ff22d886d940c7e20a3b5b",
-      "url": "https://github.com/fayzievbm/2D_Solute_Transport/releases/download/v2026.12.01/Sagdullaev_2026_Restored_Figures.zip"
-    },
-    {
       "name": "Revised_Source_and_Verification_Context_v2026.12.01.zip",
       "bytes": 372152,
       "sha256": "d870f05b49f608c1dac5370b3977df31fabfe9f5a69974f9a4ac3ba4423af6d9",
       "url": "https://github.com/fayzievbm/2D_Solute_Transport/releases/download/v2026.12.01/Revised_Source_and_Verification_Context_v2026.12.01.zip"
+    },
+    {
+      "name": "Supplementary_Code_and_Data_20261201_v3.zip",
+      "bytes": 102244179,
+      "sha256": "1e30071b17b95cc8e63cdc533c8d365c98dad12da2ce93bf9c045a561b1c0679",
+      "url": "https://github.com/fayzievbm/2D_Solute_Transport/releases/download/v2026.12.01.1/Supplementary_Code_and_Data_20261201_v3.zip"
+    },
+    {
+      "name": "Sagdullaev_2026_Figures_Hydraulic_Comparison.zip",
+      "bytes": 5992866,
+      "sha256": "b62577fb15a9fdbb60e005a0b3b4661265da308ef691223e655c7367770af8ef",
+      "url": "https://github.com/fayzievbm/2D_Solute_Transport/releases/download/v2026.12.01.1/Sagdullaev_2026_Figures_Hydraulic_Comparison.zip"
     }
-  ]
+  ],
+  "native_outputs_release": "v2026.12.01",
+  "original_release_unchanged": true
 }

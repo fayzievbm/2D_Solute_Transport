@@ -1,0 +1,17 @@
+{
+  "version": "v2026.12.01.1",
+  "verified_data_version": "20261201-v3",
+  "base_numerical_results_commit": "8da3233ad2a0d33215f2b2db457cc8d554ce5852",
+  "base_native_output_release": "v2026.12.01",
+  "new_figure": 21,
+  "new_table": "S7",
+  "cases": [
+    "B",
+    "S",
+    "SM"
+  ],
+  "provenance": "supplement/data/hydraulic/PROVENANCE.json",
+  "all_previous_figures_unchanged": true,
+  "all_numerical_source_and_original_run_data_unchanged": true,
+  "no_new_PDE_simulations": true
+}

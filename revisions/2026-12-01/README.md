@@ -1,13 +1,15 @@
 # Revised numerical source and results
 
-Version **v2026.12.01**, 1 December 2026, accompanies **Modeling Contaminant Migration and Retention under Transient Flow in Porous Media**.
+Version **v2026.12.01.1**, 1 December 2026, accompanies **Modeling Contaminant Migration and Retention under Transient Flow in Porous Media**.
 
-This revision supersedes the 19 November deposit for the current manuscript. It contains the corrected effective-water-storage formulation, event-resolved active-threshold kinetics, the twelve primary scenarios and supporting isotropic reference, full 15-hour outputs, convergence and mass-accounting data, and all 20 figure presentations. No new PDE simulation was run for this repository deposit.
+This revision supersedes the 19 November deposit for the current manuscript. It contains the corrected effective-water-storage formulation, event-resolved active-threshold kinetics, the twelve primary scenarios and supporting isotropic reference, full 15-hour outputs, convergence and mass-accounting data, and all 21 figure presentations. No new PDE simulation was run for this repository deposit.
+
+The additive profile update supplies Figure 21 and Table S7. The longitudinal section at y=0.4 m and transverse section at x=0.05 m use the same c/c0 reference (c0=0.01) and vertical scale for B, S and SM at 15 h. The lines are exact native-node cuts with no smoothing or clipping. SM uses a reconstructed inlet concentration that may exceed c0, so its matched-net-input comparison retains storage and source-history differences. The original 20 figures and all numerical trajectories are unchanged.
 
 ## Data and figures
 
-- `supplement/`: exact verified-data snapshot **20261130-v2**, including unrounded Tables S1-S6, complete saved ledger histories, native figure data and saved-output reproduction scripts.
-- `figures/`: Figures 1-20 in 300-dpi PNG and vector PDF.
+- `supplement/`: exact verified-data snapshot **20261201-v3**, including unrounded Tables S1-S7, complete saved ledger histories, native figure data and saved-output reproduction scripts.
+- `figures/`: Figures 1-21 in 300-600-dpi PNG and vector PDF.
 - `simulation/`: the unchanged 35-file numerical source, its original source manifest, all 51 source-verification inputs previously missing from the submission ZIP, the independent production-source review, and numerical audit utilities.
 - `RAW_DATA_FILE_MANIFEST.json`: checksums and sizes of full native snapshots, complete CSV histories, shared forcing, grids and actual transport clocks for all seven accepted run groups.
 - `RUN_CONFIGURATIONS.json`: physical run identities, mesh levels, nominal steps and case roles. Physical parameters remain in `supplement/case_definitions/` and `simulation/reference_config.json`.
@@ -24,7 +26,7 @@ python supplement/verify_supplement.py
 python supplement/reproduce_results.py --output local_reproductions/figures_and_tables
 ```
 
-The output directory must be new. This workflow decodes the losslessly stored histories, checks their hashes and regenerates all 20 figures and the phase-fraction tables from saved data. It does not import or execute the PDE solver. All 39 encoded ledger histories preserve their original IEEE-754 bits. Font and plotting-version differences can affect figure rendering.
+The output directory must be new. This workflow decodes the losslessly stored histories, checks their hashes and regenerates all 21 figures and the phase-fraction tables from saved data. It does not import or execute the PDE solver. All 39 encoded ledger histories preserve their original IEEE-754 bits. Font and plotting-version differences can affect figure rendering.
 
 ## Numerical source and simulation reruns
 
@@ -42,7 +44,7 @@ The dispersion comparisons change coefficient magnitudes and anisotropy as well 
 
 ## Citation
 
-Cite the [repository release](https://github.com/fayzievbm/2D_Solute_Transport/releases/tag/v2026.12.01) and its exact commit together with verified-data version **20261130-v2**. `CITATION.cff` at the repository root supplies software/data citation metadata. No manuscript DOI or repository DOI is assigned by this deposit. The earlier root-level scientific files remain unchanged for historical traceability.
+Cite the [figure/data update](https://github.com/fayzievbm/2D_Solute_Transport/releases/tag/v2026.12.01.1) and its exact commit together with verified-data version **20261201-v3**. `CITATION.cff` at the repository root supplies software/data citation metadata. No manuscript DOI or repository DOI is assigned by this deposit. The earlier root-level scientific files remain unchanged for historical traceability.
 
 ### Prepare a new trajectory run
 

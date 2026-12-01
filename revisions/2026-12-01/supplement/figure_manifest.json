@@ -79,5 +79,28 @@
       299.9994
     ],
     "sha256": "5a530c727a0fa1da5321580319265200616e485d4c73bdc7b4a191b17a60c759"
+  },
+  "21": {
+    "data": "data/hydraulic/B_S_SM_profiles_15h.npz",
+    "script": "hydraulic_profiles.py",
+    "table": "data/Table_S7_Hydraulic_Concentration_Profiles.csv",
+    "cases": [
+      "B",
+      "S",
+      "SM"
+    ],
+    "time_h": 15,
+    "normalization": "c/c0; c0=0.01",
+    "vertical_limits": [
+      0,
+      1.1
+    ],
+    "width": 4290,
+    "height": 1710,
+    "dpi": [
+      599.9988,
+      599.9988
+    ],
+    "sha256": "4950b82c7e2ffaa659e15d417b1f0d1c7770e1a3313db30707f09e715528e40c"
   }
 }

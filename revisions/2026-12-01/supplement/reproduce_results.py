@@ -94,6 +94,8 @@ def main(output):
     response_figure(data,destination);fronts(data,destination)
     import restored_figure_generation as restored
     restored.generate(destination,data.data/'native',data.data/'restored/restored_fields_profiles_histories.npz')
+    import hydraulic_profiles
+    hydraulic_profiles.plot(data.data/'hydraulic/B_S_SM_profiles_15h.npz',destination)
     recomputed=[]
     for case in data.meta['reported_cases']:
         row=data.metadata(case);den=row['cumulative_in']
@@ -102,8 +104,8 @@ def main(output):
             'recorded_loss_pct':100*data.quantity(case,'degraded')/den})
     with (destination/'recomputed_phase_fractions.csv').open('w',newline='',encoding='utf-8') as stream:
         writer=csv.DictWriter(stream,fieldnames=list(recomputed[0]));writer.writeheader();writer.writerows(recomputed)
-    (destination/'REPRODUCTION_RESULT.json').write_text(json.dumps({'passed':True,'figures':20,'reported_cases':len(recomputed),'PDE_simulations_run':False},indent=2)+'\n')
-    print(json.dumps({'passed':True,'figures':20,'reported_cases':len(recomputed),'output':str(destination)}))
+    (destination/'REPRODUCTION_RESULT.json').write_text(json.dumps({'passed':True,'figures':21,'reported_cases':len(recomputed),'PDE_simulations_run':False},indent=2)+'\n')
+    print(json.dumps({'passed':True,'figures':21,'reported_cases':len(recomputed),'output':str(destination)}))
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--output',required=True)
