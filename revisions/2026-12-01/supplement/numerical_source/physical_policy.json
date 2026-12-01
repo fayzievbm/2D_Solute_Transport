@@ -1,0 +1,21 @@
+{
+  "method_id": "adi_kinetic_extension_v1",
+  "source_preparation_only": true,
+  "frozen_reference_config_relative_to_stage": "reference_config.json",
+  "frozen_reference_config_sha256": "3e21b807cdd9763f0e2e07c2ebff1dc32c18bf117837977213c143dba43336f4",
+  "Dref_m2_s": 3.0702707615283295e-05,
+  "Dref_interpretation": "Prespecified historical scalar; no accepted historical baseline or new weighted-mean claim",
+  "inlet_width_m": 0.04,
+  "downstream_pressure": "ambient p0",
+  "computational_length_m": 64.0,
+  "duration_s": 54000.0,
+  "washout_switch_time_s": 18000.0,
+  "candidate_clock": {
+    "initial_s": 800.0,
+    "restart_s": 160.0,
+    "restart_argument_scale": 0.25
+  },
+  "passive_desorption_kd_s_inv": 1.8518518518518518e-05,
+  "full_campaign_authorized": false,
+  "method_PDE_pilot_authorized": false
+}

@@ -1,0 +1,16 @@
+{
+  "parent_contract_relative_to_stage": "independent_audit/fast_artifact_bound_contract_v1.json",
+  "parent_contract_sha256": "335914d67af0a798cf655f6e4e4bed50d5fc8e267a10c7fc5e54b9cf6c4055c9",
+  "scope": "Prospective diagnostic source assumptions only, declared before fast diagnostic test outcomes. No method/large-grid/PDE execution or acceptance criterion change.",
+  "approved_conservative_margin": {
+    "input_positive_factors": "Require finite strictly positive NORMAL binary64 factors, exponent field1..2046.",
+    "computed_positive_weights": "Require each selected native area and Barea product to have exponent field2..2045, with no sign bit; this stays at least2*MIN_NORMAL and below approximatelyMAX_FINITE/2.",
+    "computed_running_and_final_sums": "The first nonzero and every subsequent positive partial/final sum must satisfy the same exponent2..2045 margin. Empty support alone may give exactlyzero.",
+    "reason": "This stronger stored-result margin ensures the exact rounded-operation operands/results stay away from gradual-underflow/overflow boundaries under the conservative epsilon error model. It is deliberately a narrower admissible diagnostic assumption, not an alteration of the physical state.",
+    "failure": "A failed assumption rejects the diagnostic/step certification, preserves raw state/evidence and stops. No clipping, state rescaling, tolerance waiver or unreviewed fallback.",
+    "bound_method": "Keep exact Fraction gamma/upper/lower construction and directed display rounding. m=4*Ncells+16 requires independent source proof of the actual operation path; the proposed serial selected pathNcells+2 is safely covered."
+  },
+  "raw_state_and_artifact_cap_floor_refinement_criteria_unchanged": true,
+  "method_execution_authorized": false,
+  "publication_outputs_authorized": false
+}

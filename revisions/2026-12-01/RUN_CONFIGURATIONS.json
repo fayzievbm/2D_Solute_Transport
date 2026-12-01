@@ -1,0 +1,146 @@
+{
+  "method_id": "adi_kinetic_extension_v1",
+  "source_version": 2,
+  "verified_data_version": "20261130-v2",
+  "reported_cases": [
+    "B",
+    "V",
+    "I",
+    "VM",
+    "S",
+    "SM",
+    "A0",
+    "P",
+    "E1",
+    "E2",
+    "F1",
+    "F2",
+    "UP"
+  ],
+  "primary_runs": {
+    "ctrl_L1_dt2": {
+      "directory": "runs/adi_kinetic_extension_v1/controls_L1_dt2_v1",
+      "purpose": "Declared fresh primary ctrl_L1_dt2",
+      "phase": "controls",
+      "level": 1,
+      "dt_s": 2,
+      "source_manifest_sha256": "0261ea9ac9025875a4f7cc73babd4c6c6d3cdc007af76d67f136601c5a7a49af",
+      "clock_profile": "candidate160",
+      "reported_cases": [
+        "VM",
+        "S",
+        "SM",
+        "A0",
+        "P",
+        "E1",
+        "E2",
+        "UP",
+        "F1",
+        "F2"
+      ],
+      "original_shared_job_case_count": 12
+    },
+    "ctrl_L2_dt2": {
+      "directory": "runs/adi_kinetic_extension_v1/controls_L2_dt2_recovery01_v1",
+      "purpose": "Declared fresh primary ctrl_L2_dt2",
+      "phase": "controls",
+      "level": 2,
+      "dt_s": 2,
+      "source_manifest_sha256": "0261ea9ac9025875a4f7cc73babd4c6c6d3cdc007af76d67f136601c5a7a49af",
+      "clock_profile": "candidate160",
+      "reported_cases": [
+        "VM",
+        "S",
+        "SM",
+        "A0",
+        "P",
+        "E1",
+        "E2",
+        "UP",
+        "F1",
+        "F2"
+      ],
+      "original_shared_job_case_count": 12
+    },
+    "ctrl_L2_dt4": {
+      "directory": "runs/adi_kinetic_extension_v1/controls_L2_dt4_v1",
+      "purpose": "Declared fresh primary ctrl_L2_dt4",
+      "phase": "controls",
+      "level": 2,
+      "dt_s": 4,
+      "source_manifest_sha256": "0261ea9ac9025875a4f7cc73babd4c6c6d3cdc007af76d67f136601c5a7a49af",
+      "clock_profile": "candidate160",
+      "reported_cases": [
+        "VM",
+        "S",
+        "SM",
+        "A0",
+        "P",
+        "E1",
+        "E2",
+        "UP",
+        "F1",
+        "F2"
+      ],
+      "original_shared_job_case_count": 12
+    },
+    "ref_L1_dt2": {
+      "directory": "runs/adi_kinetic_extension_v1/reference_L1_dt2_v1",
+      "purpose": "Declared fresh primary ref_L1_dt2",
+      "phase": "reference",
+      "level": 1,
+      "dt_s": 2.0,
+      "source_manifest_sha256": "0261ea9ac9025875a4f7cc73babd4c6c6d3cdc007af76d67f136601c5a7a49af",
+      "clock_profile": "candidate160",
+      "reported_cases": [
+        "B",
+        "V",
+        "I"
+      ],
+      "original_shared_job_case_count": 3
+    },
+    "ref_L2_dt2": {
+      "directory": "runs/adi_kinetic_extension_v1/reference_L2_dt2_v1",
+      "purpose": "Declared fresh primary ref_L2_dt2",
+      "phase": "reference",
+      "level": 2,
+      "dt_s": 2.0,
+      "source_manifest_sha256": "0261ea9ac9025875a4f7cc73babd4c6c6d3cdc007af76d67f136601c5a7a49af",
+      "clock_profile": "candidate160",
+      "reported_cases": [
+        "B",
+        "V",
+        "I"
+      ],
+      "original_shared_job_case_count": 3
+    },
+    "ref_L2_dt4": {
+      "directory": "runs/adi_kinetic_extension_v1/reference_L2_dt4_v1",
+      "purpose": "Declared fresh primary ref_L2_dt4",
+      "phase": "reference",
+      "level": 2,
+      "dt_s": 4.0,
+      "source_manifest_sha256": "0261ea9ac9025875a4f7cc73babd4c6c6d3cdc007af76d67f136601c5a7a49af",
+      "clock_profile": "candidate160",
+      "reported_cases": [
+        "B",
+        "V",
+        "I"
+      ],
+      "original_shared_job_case_count": 3
+    }
+  },
+  "additional_spatial_reference": {
+    "directory": "verification_reference_BVI_L3_dt2_recovery01_v1",
+    "level": 3,
+    "dt_s": 2.0,
+    "cases": [
+      "B",
+      "V",
+      "I"
+    ],
+    "note": "Fixed-step spatial comparison; no finest-mesh temporal test for the supporting isotropic reference."
+  },
+  "accepted_evidence_sha256": "17c5b2e5cc678d20a4ca7c8b0d687b46f9c085e0387890b0fc35386552241f85",
+  "no_new_simulations_for_this_deposit": true
+}

@@ -1,0 +1,80 @@
+{
+  "tag": "v2026.12.01",
+  "url": "https://github.com/fayzievbm/2D_Solute_Transport/releases/tag/v2026.12.01",
+  "assets": [
+    {
+      "name": "reference_L1_dt2_v1_v2026.12.01.zip",
+      "bytes": 64594411,
+      "sha256": "cb0bb6f4ad7d28b4952f688654db19c336c3f5b9c93282630e36787cdb72b2f0",
+      "group": "reference_L1_dt2_v1",
+      "native_files": 10,
+      "url": "https://github.com/fayzievbm/2D_Solute_Transport/releases/download/v2026.12.01/reference_L1_dt2_v1_v2026.12.01.zip"
+    },
+    {
+      "name": "reference_L2_dt2_v1_v2026.12.01.zip",
+      "bytes": 237476458,
+      "sha256": "f7448f3c023f5cbe7ec219e788cc660eea5732fefe9c22ab993c976c28fa80de",
+      "group": "reference_L2_dt2_v1",
+      "native_files": 10,
+      "url": "https://github.com/fayzievbm/2D_Solute_Transport/releases/download/v2026.12.01/reference_L2_dt2_v1_v2026.12.01.zip"
+    },
+    {
+      "name": "reference_L2_dt4_v1_v2026.12.01.zip",
+      "bytes": 236815929,
+      "sha256": "741ddb34892894c4f812b2239ed0ae00b859587ec3569d6d78ba83a8747d9f5d",
+      "group": "reference_L2_dt4_v1",
+      "native_files": 10,
+      "url": "https://github.com/fayzievbm/2D_Solute_Transport/releases/download/v2026.12.01/reference_L2_dt4_v1_v2026.12.01.zip"
+    },
+    {
+      "name": "controls_L1_dt2_v1_v2026.12.01.zip",
+      "bytes": 187782143,
+      "sha256": "c10c3191919a7cd1668bdaa7cae348f20df510c137f86355089279bd1d599d9e",
+      "group": "controls_L1_dt2_v1",
+      "native_files": 23,
+      "url": "https://github.com/fayzievbm/2D_Solute_Transport/releases/download/v2026.12.01/controls_L1_dt2_v1_v2026.12.01.zip"
+    },
+    {
+      "name": "controls_L2_dt2_recovery01_v1_v2026.12.01.zip",
+      "bytes": 689151723,
+      "sha256": "899de7e89893bf9fccaec2a7fd90d240382218c98abfd00144abc065910ea5cb",
+      "group": "controls_L2_dt2_recovery01_v1",
+      "native_files": 23,
+      "url": "https://github.com/fayzievbm/2D_Solute_Transport/releases/download/v2026.12.01/controls_L2_dt2_recovery01_v1_v2026.12.01.zip"
+    },
+    {
+      "name": "controls_L2_dt4_v1_v2026.12.01.zip",
+      "bytes": 688389818,
+      "sha256": "d36a215cb31cb456c5b65f7072d975451f5c1c7ddfd66832f7f735c980788960",
+      "group": "controls_L2_dt4_v1",
+      "native_files": 23,
+      "url": "https://github.com/fayzievbm/2D_Solute_Transport/releases/download/v2026.12.01/controls_L2_dt4_v1_v2026.12.01.zip"
+    },
+    {
+      "name": "verification_reference_BVI_L3_dt2_recovery01_v1_v2026.12.01.zip",
+      "bytes": 921201041,
+      "sha256": "9d726bd23c82ce556ed0d4d2db5ed4dc0b69c39d355a916fec96dcc7d1308584",
+      "group": "verification_reference_BVI_L3_dt2_recovery01_v1",
+      "native_files": 10,
+      "url": "https://github.com/fayzievbm/2D_Solute_Transport/releases/download/v2026.12.01/verification_reference_BVI_L3_dt2_recovery01_v1_v2026.12.01.zip"
+    },
+    {
+      "name": "Supplementary_Code_and_Data_20261130_v2.zip",
+      "bytes": 102166001,
+      "sha256": "e749a8f084ad42508e9db0fd1e4019f7e5286e6d96d183b418642e04cde09fd4",
+      "url": "https://github.com/fayzievbm/2D_Solute_Transport/releases/download/v2026.12.01/Supplementary_Code_and_Data_20261130_v2.zip"
+    },
+    {
+      "name": "Sagdullaev_2026_Restored_Figures.zip",
+      "bytes": 5743358,
+      "sha256": "21f325829b554cbb77c51e4a241c7f24e6fde24187ff22d886d940c7e20a3b5b",
+      "url": "https://github.com/fayzievbm/2D_Solute_Transport/releases/download/v2026.12.01/Sagdullaev_2026_Restored_Figures.zip"
+    },
+    {
+      "name": "Revised_Source_and_Verification_Context_v2026.12.01.zip",
+      "bytes": 372152,
+      "sha256": "d870f05b49f608c1dac5370b3977df31fabfe9f5a69974f9a4ac3ba4423af6d9",
+      "url": "https://github.com/fayzievbm/2D_Solute_Transport/releases/download/v2026.12.01/Revised_Source_and_Verification_Context_v2026.12.01.zip"
+    }
+  ]
+}

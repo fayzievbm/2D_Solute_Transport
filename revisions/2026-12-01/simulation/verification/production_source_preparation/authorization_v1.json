@@ -1,0 +1,43 @@
+{
+  "authorized_by": "root coordinator within user-authorized corrected-code/controlled-comparison work",
+  "objective": "Prepare isolated production-capable ADI kinetic-extension source and fast diagnostics while bounded benchmark is reviewed/run; NO production method is selected or executed by this authorization.",
+  "scope": "SOURCE PREPARATION plus frozen bounded <=32x24 ONE-STEP diagnostic/dense equivalence preflights only",
+  "new_source_directory": "solver_adi_kinetic_extension_v1",
+  "immutable_inputs": {
+    "verification/adi_extension_prototype_v1/extension_source_manifest.json": "7db4a5ed794ce6bb8ed8b359b17124c024e7da3f26d1fa8b62cb4352bab5f571",
+    "independent_audit/ADI_extension_v3_source_smalltest_review.json": "bf6f168adb5382ab0d14a32bdf2b13b84798bdd9210e5acc8628f6a5956a1ffd",
+    "independent_audit/shared_reaction_c11_review_02/shared_scalar_review.json": "b7eab691ddf4ce320d63c81145df149f76b393eab7c3a9de9c62f31f149d41f0",
+    "independent_audit/transport_prototype_methods_artifact_clock_addendum_01.json": "807061d1f29b8902d17dec1044d86952c406fd6a44d32d070573a7c948c26a3c",
+    "independent_audit/transport_prototype_boundary_artifact_addendum_02.json": "f488853cd866b4e7c7d284c9d7a3cfcb384bb5809a509b5dc97b9e0543855cef"
+  },
+  "physical_contract": [
+    "Exact reviewed c11a scalar copy and approved ADIv3 physical spatial composition; independent AST reversal must expose only documented diagnostics/capture/authorization/driver changes.",
+    "Raw aqueous states, fluxes and implicit signed aqueous degradation remain unclipped; effective c applies only to kinetics/event observation. Exact phase/capacity/status/completion and original raw lower bound remain enforced.",
+    "Keep frozen physical parameters, inlet0.04m, ambient pressure p0, geometry and Dref as prespecified historical scalar; no tuning. Shared future candidate clock160/quarter restart argument, original800s initial window, exact5h jump for all cases.",
+    "All actual reference forcing for a future campaign must be generated with the same NEW method/grid/clock/backend. No old PDE outcome is recertified."
+  ],
+  "fast_diagnostic_contract": [
+    "No all-cell Decimal loop in production. Record raw-bit amplitude/counts and positive weighted negative-cell areas/B-areas/time supports, with rigorously rounded conservative bounds using explicit operation counts/gamma and Decimal scalar postprocessing.",
+    "Negative inventory, kinetic-input perturbation, negative implicit Gc and boundary ghost inputs remain distinct. Compare fast bounds to independent exact small-grid Decimal reference including underflow/subnormal witnesses. Never label flushed0 as exact absence.",
+    "Record negative-cell volume and time support explicitly; preserve signed zero and IEEE normal/subnormal provenance with reviewed bit-safe classifier.",
+    "Grouped floating e_r signed/absolute/max and physical R remain separate; R-minus-E includes linear/accumulation/underflow roundoff. No E subtraction to pass unchanged physical mass tolerance.",
+    "Any assumptions that positive weight products/sums are normal and finite must be checked; a failed bound assumption stops or uses a separately verified bounded fallback, never silently0.",
+    "Unchanged artifact cap1e-11/floor4096eps/FINAL S=M0+finalgrossinput, with S0 requiring0; no global error claim from local forcing diagnostics."
+  ],
+  "driver_contract": [
+    "Prepare source/CLI/output schemas only; no Model/Pressure construction, real-grid call, trajectory, pressure reconstruction, or full15h run under this authorization.",
+    "Future runtime must require independent source plus specific pilot/campaign execution approval BEFORE Model/Pressure construction/output/child creation; default rejects unapproved real grids.",
+    "Driver operates on working copies/trial ledgers, commits only accepted calls, catches ALL errors and preserves actual observed/unobserved/partial state scope. Mixed-case failure times must be explicit.",
+    "Preserve original compatible summary/NPZ/CSV data plus all-call guards/counters, actual clock, artifact numerators/bounds, source/runtime/forcing/geometry receipts and hash maps. Never overwrite historical source/output."
+  ],
+  "preflight_contract": [
+    "Freeze source/fixture/protocol/launch pins BEFORE tests. Only <=32x24 one-step synthetic fields; no benchmark trajectory or manuscript Model/Pressure.",
+    "Same physical fields/metrics vs approved prototype and exact small-grid diagnostic upper-bound comparisons, plus statuses/faults/pivots/BCs/FTZ/subnormal/alias/transaction checks appropriate to changed code.",
+    "Numba4/BLAS2, >=2GiB available RAM before child, max3 numerical groups and20 total declared workers, no priority/power/performance experiments."
+  ],
+  "full_campaign_authorized": false,
+  "method_PDE_pilot_authorized": false,
+  "multi_step_benchmark_authorized_by_this_file": false,
+  "actual_operator_calls_over_32x24_authorized": false,
+  "manuscripts_figures_publication_outputs_authorized": false
+}

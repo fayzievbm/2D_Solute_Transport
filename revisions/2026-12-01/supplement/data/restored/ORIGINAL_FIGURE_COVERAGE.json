@@ -1,0 +1,55 @@
+{
+  "original_manuscript": "Manusript_Sagdullaev_2026.docx",
+  "all_original_16_result_presentations_covered": true,
+  "old_to_restored_figures": {
+    "1": [
+      1
+    ],
+    "2": [
+      10
+    ],
+    "3": [
+      2
+    ],
+    "4": [
+      11
+    ],
+    "5": [
+      11
+    ],
+    "6": [
+      4
+    ],
+    "7": [
+      12
+    ],
+    "8": [
+      13
+    ],
+    "9": [
+      15
+    ],
+    "10": [
+      14
+    ],
+    "11": [
+      16
+    ],
+    "12": [
+      17
+    ],
+    "13": [
+      18
+    ],
+    "14": [
+      19
+    ],
+    "15": [
+      4
+    ],
+    "16": [
+      20
+    ]
+  },
+  "note": "Figure numbering is retained for existing clean figures 1-9; all omitted analyses are regenerated as 10-20 from the current verified implementation. Original numerical arrays are not reused as corrected-model results."
+}

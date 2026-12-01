@@ -1,0 +1,50 @@
+{
+  "status": "MATHEMATICAL_SOURCE_TEST_CONTRACT_ONLY_BEFORE_FAST_DIAGNOSTIC_OUTCOMES",
+  "purpose": "Conservative bit-aware artifact bounds for a prospective new ADI producer, verified against the exact bounded prototype. No method trajectory, large-grid test, physical selection or publication authorization.",
+  "reference_diagnostics_relative_to_stage": "verification/adi_extension_prototype_v1/extension_diagnostics.py",
+  "reference_diagnostics_sha256": "e7b2c06690ec9d578d8d421cd49cb27b07f0921add1ff60a7dcaee4d62e525d4",
+  "acceptance_contract_relative_to_stage": "independent_audit/transport_prototype_methods_artifact_clock_addendum_01.json",
+  "acceptance_contract_sha256": "807061d1f29b8902d17dec1044d86952c406fd6a44d32d070573a7c948c26a3c",
+  "raw_state_contract": "Never modify raw states, source histories, implicit signed aqueous loss or actual boundary flux. Integer IEEE sign/magnitude masks distinguish negative normal/subnormal values and signedzero. Max/min negative amplitudes are selected by integer magnitude bits, not DAZ-sensitive floating comparisons.",
+  "positive_weight_reductions": {
+    "area": "For each actual raw-negative support, sum fl(vx*vy), using one native multiplication per selected cell.",
+    "B_area": "Sum fl(fl(vx*vy)*B) using two native multiplications per selected cell, with the correct input/output B for that state.",
+    "mandatory_assumptions": "Every selected positive factor, nonzero product, running partial sum and merged sum must be finite and NORMAL binary64. Zero is allowed only for an empty support, not as a lost nonzero weight. Reject the diagnostic/step if these assumptions fail; no unreviewed automatic fallback.",
+    "completion": "All scalar statuses and block/row completion must pass before any support statistics are consumed. No partial/uninitialized reduction can certify a bound.",
+    "operation_count": "Derive a conservative maximum rounded-operation path m from the frozen product+local-reduction+merge source graph. m=4*Ncells+16 may be used only after source inspection proves it upper-bounds every relevant path; never fit m to observed errors.",
+    "epsilon": "Use exact epsilon64=2^-52 conservatively; no nearest-rounding assumption is needed if every floating operation has normal finite exact/result behavior and the standard relative-error bound<=epsilon applies. Record the actual runtime/FP controls.",
+    "gamma": "gamma_m=m*epsilon/(1-m*epsilon); require m*epsilon<0.5 so1-gamma_m>0.",
+    "upper": "For the finite nonnegative native reduction s, exact_positive_weight_sum <= s/(1-gamma_m)=s*(1-m*epsilon)/(1-2*m*epsilon).",
+    "optional_lower": "Exact_positive_weight_sum >= s/(1+gamma_m)=s*(1-m*epsilon). Use only under the same proven assumptions.",
+    "rounding_of_bounds": "Construct epsilon, s and factors as exact bit-derived Fraction/rational values. Directed ROUND_CEILING may serialize positive upper bounds, ROUND_FLOOR lower bounds; ordinary nearest Decimal division is not itself a formal outward bound. Gates must use exact crossproducts or conservative directed values."
+  },
+  "negative_part_bounds": {
+    "statewise": "For each c0/B0,cX/Bh,c1/B1 separately, max_raw_negative_amplitude times the outward area/Barea bound bounds the corresponding unweighted negative integral/negative mobile inventory. Empty support gives exactlyzero. Record raw counts, normal/subnormal split, negative-zero count, min/max bits and negative-cell area bounds.",
+    "timewise": "Accumulate each accepted step's separate state bounds with exact positive delta/rate rational factors outside FTZ. Do not replace them by one lifetime maximum amplitude times unrelated lifetime support.",
+    "driving": "Exact coefficient max(bar,baa)+bp times the unweighted input exposure; no rounded-down native coefficient sum. It is a direct held-input driving diagnostic, not a global nonlinear/event error bound.",
+    "Gc": "Negative implicit aqueous-loss bound uses OUTPUT cX/Bh and c1/B1 times exact delta*lambda_c; keep actual signed/positive/negative Gc roles and numerical reconstruction discrepancy separate.",
+    "boundary": "Use actual applied float operator alpha/beta coefficients with verified finite signs. Bound or directly evaluate h*sum(vy*((-beta_in)*cXminus_first+alpha_out*cXminus_last)) using bit-aware amplitudes and exact/directed scalar arithmetic; actual raw flux/I remain unchanged. Positive subnormal boundary coefficients/weights require an explicitly verified exact path or rejection, not native zero as proof."
+  },
+  "reaction_arithmetic_defect": {
+    "definition": "Grouped e_r=((an-a)+(bn-b))+Ga+Gp-(Ta+Tp), with the exact prescribed floating grouping; historical left-associative transfer remains a separate provenance quantity.",
+    "signed_sum": "No relative-gamma guarantee applies directly to a signed sum with cancellation. A native signed estimate must be labeled an estimate, accompanied by a certified absolute interval or separately bounded positive/negative contributions, including products that would flush.",
+    "safe_envelope": "For each sign of e_r, bit max amplitude times its outward positive cell-area support bound gives Uplus/Uminus. The exact weighted signed sum lies in[-Uminus,Uplus], and absolute sum<=Uplus+Uminus. Tighter intervals are allowed only if independently justified and verified.",
+    "mass": "Report raw physical R independently. R-minus-E estimates/intervals are diagnostics; never subtract them or artifact bounds to pass raw physical mass."
+  },
+  "campaign_and_refinement": {
+    "scale": "M0_campaign plus FINAL cumulative actual gross positive input; no hidden epsilon. S0 requires exactlyzero artifact numerators.",
+    "cap_and_floor_unchanged": "Every declared artifact bound<=1e-11*S. Both certified bounds<=4096epsilon significancefloor require reporting without artificial monotonicity.",
+    "above_floor": "Decreasing upper envelopes alone do not prove decreasing actual measures. Abovefloor require separated fine-upper<coarse-lower or an independently verified exact/sharper diagnostic for the pair; otherwise withhold the refinement gate and seek a separately declared remedy. No threshold waiver."
+  },
+  "mandatory_bounded_tests_before_any_method_pilot": [
+    "All approved physical ADI and scalar arithmetic remains bit/AST equivalent apart from explicitly declared diagnostic/capture/gating code.",
+    "On<=32x24 one-step fixtures under actual FTZ contexts, exact prototype numerators lie inside every fast interval; raw negative normal/subnormal/signedzero classifications and support are preserved.",
+    "Empty support is exactzero; zero campaignS/nonzero artifact fails; constructed failed normal-weight/overflow/incomplete-work assumptions reject safely before acceptance.",
+    "Signed cancellation and flushed weighted e_r or cminus products are enclosed; no nearest-rounded quotient is mislabeled an outward bound.",
+    "Boundary ghost, input/output B and delta distinctions, exact direct-rate coefficient and final campaign normalization are verified separately."
+  ],
+  "method_execution_authorized": false,
+  "large_grid_or_Model_Pressure_authorized": false,
+  "method_selection_authorized": false,
+  "publication_outputs_authorized": false
+}

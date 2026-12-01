@@ -1,2 +1,5 @@
 # Preserve the bytes used in archived scientific source and data hashes.
 * -text
+
+# Explicitly preserve the revised scientific snapshot and disable content filters.
+/revisions/2026-12-01/** -text -filter

@@ -1,0 +1,703 @@
+--- v1/case_schema.py
++++ v2/case_schema.py
+@@ -29,3 +29,15 @@
+         'matched_new_reference':'I' if name=='VMI' else 'B' if name in ('VM','SM','F1','F2') else None,
+         'historical_forcing_allowed':False,'fresh_full_pressure_horizon_s':54000.,'shared_clock':'candidate160',
+         'passive_desorption_is_not_degradation':True,'prespecified_Dref_m2_s':3.0702707615283295e-5}
++
++def compatible_metadata(name,Fnorm,switch=18000.):
++    """Original reader fields, recording the actual computed normalization."""
++    if name not in REFERENCE_CASES+CONTROL_CASES:raise ValueError(name)
++    return dict(hydraulic_mode='steady' if name in ('S','SM') else 'transient',
++        dispersion='variable_scalar' if name in ('V','VM','VMI') else 'constant_isotropic' if name=='I' else 'constant_anisotropic',
++        source={'kind':'matched_stage_net' if name in ('VM','VMI','SM') else
++            'equal_final_shaped_net' if name in ('F1','F2') else 'exponential_concentration' if name in ('E1','E2') else
++            'clean_water_washout' if name in ('U','UP') else 'constant_concentration',
++            'matched_reference':'I' if name=='VMI' else 'B' if name in ('VM','SM','F1','F2') else None,
++            'phi_s_inv':.001 if name in ('E1','F1') else .0005 if name in ('E2','F2') else None,
++            'shaped_flux_normalization':Fnorm.get(name),'switch_time_s':switch if name in ('U','UP') else None})
+--- v1/launch_full15h.py
++++ v2/launch_full15h.py
+@@ -42,10 +42,10 @@
+     record=Path(a.launch_record).resolve()
+     if not record.is_relative_to(STAGE.resolve()) or record.is_relative_to(output) or record.exists():raise FileExistsError('New external launch record required')
+     child_args=['--job-spec',str(spec),'--execution-approval',str(approval),'--invocation',str(record)]
+-    command=[sys.executable,'-m','solver_adi_kinetic_extension_v1.run_full15h',*child_args]
++    command=[sys.executable,'-m','solver_adi_kinetic_extension_v2.run_full15h',*child_args]
+     consumer_argv=[str(HERE/'run_full15h.py'),*child_args]
+     env=os.environ.copy();env['NUMBA_NUM_THREADS']=str(permit.numba_threads);env['OPENBLAS_NUM_THREADS']='2';env['OMP_NUM_THREADS']=str(permit.numba_threads)
+-    env.setdefault('NUMBA_CACHE_DIR',str(STAGE/'.production_adi_nc_v1'))
++    env.setdefault('NUMBA_CACHE_DIR',str(STAGE.parents[1]/'.pac_prod2'))
+     receipt=dict(status='finalized_before_process_creation',job=job,source_manifest_sha256=permit.manifest_sha256,
+         execution_approval_sha256=permit.approval_sha256,job_spec_sha256=sha(spec),resource_slot_sha256=sha(slot_path),
+         executable=sys.executable,argv=consumer_argv,child_command=command,cwd=str(STAGE),available_ram_before_bytes=ram,
+--- v1/output_schema.json
++++ v2/output_schema.json
+@@ -3,8 +3,25 @@
+   "source_preparation_only": true,
+   "approval_before_Model_Pressure_output_child": true,
+   "fresh_start_required": true,
+-  "reference_cases": ["B", "V", "I"],
+-  "control_cases": ["VM", "VMI", "S", "SM", "A0", "P", "E1", "E2", "U", "UP", "F1", "F2"],
++  "reference_cases": [
++    "B",
++    "V",
++    "I"
++  ],
++  "control_cases": [
++    "VM",
++    "VMI",
++    "S",
++    "SM",
++    "A0",
++    "P",
++    "E1",
++    "E2",
++    "U",
++    "UP",
++    "F1",
++    "F2"
++  ],
+   "summary.json": "Compatible physical case summaries plus method/source/default-scalar/clock/forcing/runtime pins, raw physical mass, artifact final-S gates, complete-call counters and explicit pilot/full status",
+   "forcing.npz": "Reference only: actual accepted common start_time_s,step_s,J_B,J_V,J_I,cb_B,cb_V,cb_I; fresh same-method/grid/clock/backend only",
+   "transport_clock.npz": "Actual common accepted start,step,midpoint,pressure-end query arrays; no inferred sparse clock",
+@@ -16,10 +33,12 @@
+   "artifact_ledger.json": "Exact rational cumulative interval numerators, actual negative-area time supports, signed/absolute E, physical R independent, FINAL S and directed output bounds",
+   "checkpoint_time.npz": "Actual state/pressure/cumulative/gross/boundary/event arrays, actual case/common clocks; no unapproved resume",
+   "checkpoint_time.json": "Source and geometry receipts, case times/maxima, exact fraction ledger state, observations and source/API status",
+-  "failure.json_and_npz": "Failed case, mixed accepted counts/times, initial working and observed/partial/unobserved half-state scope, actual pressure/flux inputs and all trial ledgers; no fake full result",
++  "failure.json_and_npz": "Actual current hydraulic query availability/timestamps; exact selected case inputs/cb/target/parameters/dispersion; committed and unaccepted trial ledgers; before-call working state; returned operator metrics/appliedcb/extras/half fields even if later boundary/ledger/postcheck fails; partial scope explicit",
+   "refinement": "Both upper bounds below4096epsilon or separated fine-upper<coarse-lower; decreasing upper envelopes alone do not pass",
+   "normalization": "Campaign initial M0 plus FINAL actual cumulative gross positive input; S0 requires every artifact numerator zero",
+   "physical_mass": "Raw physical residual<1e-9*S; never subtract E/artifacts to pass",
+   "full_campaign_authorized": false,
+-  "method_PDE_pilot_authorized": false
++  "method_PDE_pilot_authorized": false,
++  "source_version": 2,
++  "compatible_source_metadata": "Original hydraulic_mode,dispersion,source fields with ACTUAL Fnorm and top-level source_shaped_flux_normalizations; source safety acceptance remains independent"
+ }
+--- v1/preflight.py
++++ v2/preflight.py
+@@ -1,224 +1,180 @@
+-"""Frozen <=32x24 ONE-STEP and diagnostic algebra preflights only.
++"""Successor-only bounded one-step and explicitly nonphysical driver-unit tests.
+ 
+-No Model/Pressure import/construction, trajectory or real-grid call occurs.
+-The approved prototype supplies the independent exact small Decimal oracle.
++No Model/Pressure construction, real grid or trajectory. Every numerical
++fixture starts independently; no one-step output is reused as another input.
+ """
+ from pathlib import Path
+-from decimal import Decimal
+-from fractions import Fraction
+-import argparse,hashlib,json,os,sys,traceback,importlib.metadata as md
++import argparse,copy,hashlib,json,os,sys,traceback
++from unittest.mock import patch
+ HERE=Path(__file__).resolve().parent;STAGE=HERE.parent
+ PROTO=STAGE/'verification/adi_extension_prototype_v1';FROZEN=STAGE/'solver_frozen_v1'
+ sys.path[:0]=[str(PROTO),str(FROZEN),str(FROZEN/'base/legacy')]
+ import numpy as np
+-from numba import njit,get_num_threads
++from numba import get_num_threads
+ import adi_extension_transport as reference_operator
+-import extension_diagnostics as reference_diagnostics
+-from test_extension import load_fixture,args,wide_fixture,tiny_fixture,dense_reference
++from test_extension import load_fixture,args,dense_reference
+ from floating_point import flush_subnormals
+ from worker_floating_point import worker_subnormals
+-from .transport_control import advance_control,StepRejected
+-from .execution_gate import issue_preflight,verified_source,require_call,validate_preflight_launch
+-from .fast_artifacts import support,reaction_defect,boundary_ghost,exact,Interval,normalized_gate,refinement_gate,FastBoundAssumption,record_tree
++from . import transport_control as op
++from . import transaction as txn
++from .execution_gate import verified_source,validate_preflight_launch,issue_preflight
+ from .campaign_ledger import CaseLedger
+-from .transaction import advance_case,CaseTransactionRejected
++from .failure_evidence import HydraulicQueryContext,CaseCallContext,collect_failure,FLOW_ARRAY_NAMES,FLOW_ARRAY_POSITIONS
++from .fast_artifacts import record_tree
++from .case_schema import compatible_metadata,REFERENCE_CASES,CONTROL_CASES
+ 
+-FIXTURE_IDS=('eq_baseline','eq_A0','eq_kd','eq_washout','eq_match0','eq_match_c0','eq_match_high','eq_wide',
+-    'eq_tiny_normal','eq_tiny_subnormal','eq_signed_zero','fault_status','fault_throw','txn_success','txn_post_failure',
+-    'txn_assumption_failure','reject_alias','reject_shape','reject_subnormal_BC','gate_reuse','gate_no_Model')
+-
+-def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+-def write(path,value):path.write_text(json.dumps(value,indent=2,allow_nan=False)+'\n',encoding='utf-8')
++FIXTURE_IDS=('eq_fixed','eq_matched','matched_return_postcheck_failure','transaction_postcheck_actual','gate_no_Model')
++def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ def same(a,b):return a.dtype==b.dtype and a.shape==b.shape and a.tobytes()==b.tobytes()
+-def point(decimal_text):return Fraction(Decimal(decimal_text))
+-def contains(interval,value,label):
+-    if not interval.lower<=value<=interval.upper:raise AssertionError((label,str(interval.lower),str(value),str(interval.upper)))
+-def permit(launch,identity):return issue_preflight(launch,identity)
+-
+-def compare(q,identity,output,launch,target=None):
+-    old=q['state'].copy();new=q['state'].copy()
+-    ma,ca,ea=reference_operator.advance_control(*args(q,old),outlet_c=float(q['outlet']),target_inlet_rate=target)
+-    mb,cb,eb=advance_control(*args(q,new),outlet_c=float(q['outlet']),target_inlet_rate=target,execution=permit(launch,identity))
+-    checks={'state_bitwise':same(old,new),'metrics_bitwise':same(ma,mb),'inlet_bitwise':same(np.asarray(ca),np.asarray(cb))}
+-    keys=('stage_gross_boundary','stage_events','extension_involved_event_support','raw_intermediate_c','raw_intermediate_ca','raw_intermediate_cp',
+-        'grouped_e_r','thomas_pivots','parallel_completion')
+-    checks.update({key+'_bitwise':same(ea[key],eb[key]) for key in keys})
+-    if not all(checks.values()):raise AssertionError((identity,checks))
+-    exacts=ea['extension_artifacts'];fast=eb['fast_artifact_bounds']
+-    for tag in ('input_c0','intermediate_cX','output_c1'):
+-        e=exacts['raw_states'][tag];s=fast['states'][tag];n=s['negative']
+-        contains(n['unweighted_measure'],point(e['negative_c_integral_decimal']),identity+'/'+tag+'/cminus')
+-        contains(n['inventory'],point(e['negative_mobile_inventory_decimal']),identity+'/'+tag+'/inventory')
+-        if s['raw_negative_count']!=e['negative_count'] or s['raw_negative_normal_count']!=e['normal_negative_count'] or s['raw_negative_subnormal_count']!=e['subnormal_negative_count'] or s['raw_negative_zero_count']!=e['negative_zero_count']:
+-            raise AssertionError('IEEE support classification differs')
+-        if f"{s['raw_min_bits']:016x}"!=e['minimum_bits_hex'] or f"{s['raw_max_bits']:016x}"!=e['maximum_bits_hex']:raise AssertionError('Raw range bits differ')
+-    for fkey,ekey in (('unweighted_input_exposure','unweighted_input_exposure_decimal'),('Bweighted_input_exposure','Bweighted_input_exposure_decimal'),
+-        ('direct_kinetic_input_perturbation','direct_kinetic_input_perturbation_decimal'),('negative_aqueous_degradation','negative_aqueous_degradation_decimal')):
+-        contains(fast[fkey],point(exacts[ekey]),identity+'/'+fkey)
+-    contains(fast['max_negative_mobile_inventory'],max(point(v['negative_mobile_inventory_decimal']) for v in exacts['raw_states'].values()),identity+'/maxinventory')
+-    contains(fast['boundary_ghost_input'],point(exacts['boundary_negativepart_artifact']['ghost_total_input_decimal']),identity+'/ghost')
+-    E=sum(point(v) for v in exacts['grouped_e_r_signed_weighted_by_stage_decimal'])
+-    EA=sum(point(v) for v in exacts['grouped_e_r_absolute_weighted_by_stage_decimal'])
+-    contains(fast['grouped_E_signed_interval'],E,identity+'/E');contains(fast['grouped_E_absolute_interval'],EA,identity+'/absE')
+-    if ea['raw_physical_mass_residual']!=eb['raw_physical_mass_residual']:raise AssertionError('Physical raw R changed')
+-    np.savez_compressed(output/(identity+'.npz'),initial=q['state'],reference_state=old,production_state=new,
+-        reference_metrics=ma,production_metrics=mb,X=eb['raw_intermediate_c'],aX=eb['raw_intermediate_ca'],bX=eb['raw_intermediate_cp'],
+-        er=eb['grouped_e_r'],pivots=eb['thomas_pivots'],completion=eb['parallel_completion'])
+-    return {'fixture':identity,'passed':True,'checks':checks,'bounds':record_tree(fast,True),
+-        'physical_R_unchanged':True,'all_exact_reference_quantities_enclosed':True}
+-
+-def algebra_support(field,B,vx,vy,label):
+-    before=field.tobytes();result=support(field,B,vx,vy);oracle=reference_diagnostics.raw_report(field,B,vx,vy)
+-    contains(result['negative']['unweighted_measure'],point(oracle['negative_c_integral_decimal']),label+'/unweighted')
+-    contains(result['negative']['inventory'],point(oracle['negative_mobile_inventory_decimal']),label+'/Bweighted')
+-    if field.tobytes()!=before:raise AssertionError('Diagnostic modified raw input')
+-    return {'fixture':label,'passed':True,'scope':'Diagnostic algebra only, not an accepted physical method step','support':record_tree(result,True)}
+-
+-def state_args(q):return args(q,q['state'])[3:]
++def write(path,value):path.write_text(json.dumps(value,indent=2,allow_nan=False)+'\n')
++def reference(q,target=None):
++    state=q['state'].copy()
++    metrics,cb,extra=reference_operator.advance_control(*args(q,state),outlet_c=float(q['outlet']),target_inlet_rate=target)
++    return state,metrics,cb,extra
++def identical(actual,expected):
++    state,metrics,cb,extra=actual;s,m,c,e=expected
++    checks={'state':same(state,s),'metrics':same(metrics,m),'cb':same(np.asarray(cb),np.asarray(c))}
++    keys=('raw_intermediate_c','raw_intermediate_ca','raw_intermediate_cp','grouped_e_r',
++        'thomas_pivots','parallel_completion','stage_gross_boundary','stage_events','extension_involved_event_support')
++    checks.update({key:same(extra[key],e[key]) for key in keys})
++    if not all(checks.values()):raise AssertionError(checks)
++    return checks
++def context(q,name='S'):
++    meta=compatible_metadata(name,{'F1':1.23,'F2':4.56})
++    return CaseCallContext(name,12.,2*float(q['delta']),float(q['inlet']),.123,
++        meta['hydraulic_mode'],meta['dispersion'],tuple(args(q,q['state'])[3:]))
++def save_failure(output,key,exc,query,case):
++    arrays,scope,metadata=collect_failure(exc,query,case)
++    from .run_full15h import write_json
++    np.savez_compressed(output/(key+'.npz'),**arrays)
++    write_json(output/(key+'.json'),{'scope':scope,'metadata':record_tree(metadata,True)})
++    return arrays,scope,metadata
+ 
+ def main(argv=None):
+-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',required=True);p.add_argument('--launch',required=True);a=p.parse_args(argv)
+-    output=Path(a.output).resolve();launch=Path(a.launch).resolve()
+-    if not output.is_relative_to(STAGE/'verification/production_source_preparation/results') or output.exists():raise FileExistsError('New declared preflight output required')
+-    manifest,digest=verified_source()
++    p=argparse.ArgumentParser();p.add_argument('--output',required=True);p.add_argument('--launch',required=True);a=p.parse_args(argv)
++    output=Path(a.output).resolve();launch=Path(a.launch).resolve();manifest,digest=verified_source()
+     validate_preflight_launch(launch)
+-    if tuple(manifest['preflight_fixture_ids'])!=FIXTURE_IDS:raise ValueError('Preflight fixture declarations differ')
+-    if os.environ.get('NUMBA_NUM_THREADS')!='4' or os.environ.get('OPENBLAS_NUM_THREADS')!='2' or get_num_threads()!=4:raise ValueError('Actual4/BLAS2 backend required')
+-    output.mkdir(parents=True);results=[]
++    if tuple(manifest['preflight_fixture_ids'])!=FIXTURE_IDS:raise ValueError('Fixture declaration differs')
++    if not output.is_relative_to(STAGE/'verification/production_source_preparation/results') or output.exists():raise FileExistsError(output)
++    if os.environ.get('NUMBA_NUM_THREADS')!='4' or os.environ.get('OPENBLAS_NUM_THREADS')!='2' or get_num_threads()!=4:raise ValueError('Reviewed4/2 backend required')
++    output.mkdir(parents=True);checks=[]
+     try:
+-        with worker_subnormals() as worker_fp,flush_subnormals() as main_fp:
+-            write(output/'actual_FP_runtime.json',{'worker':worker_fp,'main':main_fp,'numba_threads':get_num_threads()})
+-            for key,control in (('eq_baseline','baseline'),('eq_A0','A0'),('eq_kd','kd'),('eq_washout','washout')):
+-                q=load_fixture()
+-                if control=='A0':q['r'][11:13]=0.
+-                if control=='kd':q['r'][13]=1/54000.
+-                if control=='washout':q['inlet']=np.array(0.)
+-                results.append(compare(q,key,output,launch))
+-            q=load_fixture();dense=dense_reference(q)
+-            for key,cb in (('eq_match0',0.),('eq_match_c0',.01),('eq_match_high',.025)):
+-                results.append(compare(q,key,output,launch,dense['J0']+cb*dense['J1']))
+-            results.append(compare(wide_fixture(),'eq_wide',output,launch))
+-            for key,u in (('eq_tiny_normal',int(np.asarray(-1e-303).view(np.uint64))),('eq_tiny_subnormal',0x8000000000000001),('eq_signed_zero',0x8000000000000000)):
+-                results.append(compare(tiny_fixture(u),key,output,launch))
+-            # Nonuniform mixed amplitude support, including normal/subnormal/-0,
+-            # is distinct from one lifetime amplitude multiplied by all area.
+-            raw=np.array([[0x8000000000000001,0x8000000000000000,0],
+-                [0x81156e1fc2f8f359,0x81856e1fc2f8f359,0]],dtype=np.uint64).view(np.float64)
+-            B=np.array([[.3,.4,.5],[.6,.7,.8]]);vx=np.array([.13,.37]);vy=np.array([.11,.29,.41])
+-            results.append(algebra_support(raw,B,vx,vy,'mixed_raw_amplitudes'))
+-            results.append(algebra_support(np.zeros((2,3)),B,vx,vy,'empty_support_exact_zero'))
+-            # E cancellation envelopes are absolute; native relative gamma on a
+-            # signed nearzero estimate is deliberately never used.
+-            for key,field,xv,yv in (
+-                ('E_cancellation',np.array([[1e-20,-1.0000000000000002e-20]]),np.array([.1]),np.array([.2,.2])),
+-                ('E_product_flush',np.array([[1e-303,-1e-303]]),np.array([1e-4]),np.array([1e-4,1e-4])),
+-                ('E_cancellation_flush',np.array([[.5,-np.nextafter(.5,1.)]]),
+-                    np.array([np.float64(2.)**-510]),np.array([np.float64(2.)**-511,np.float64(2.)**-511]))):
+-                actual=reaction_defect(field,xv,yv)
+-                signed,_=reference_diagnostics.decimal_sum_weighted(field,xv,yv)
+-                absolute,_=reference_diagnostics.decimal_sum_weighted(field,xv,yv,True)
+-                contains(actual['signed_interval'],Fraction(signed),key+'/signed');contains(actual['absolute_interval'],Fraction(absolute),key+'/absolute')
+-                results.append({'fixture':key,'passed':True,'diagnostic_only':True,'result':record_tree(actual,True)})
+-            # Checked assumptions STOP, never substitute native flushed zero.
+-            bads=[('area_product_flush',np.array([1e-200]),np.array([1e-200]),np.array([[.3]])),
+-                ('Barea_product_flush',np.array([1e-100]),np.array([1e-100]),np.array([[1e-200]])),
+-                ('area_product_overflow',np.array([1e200]),np.array([1e200]),np.array([[.3]])),
+-                ('running_sum_margin',np.array([1e150]),np.full(12,1e157),np.full((1,12),.3))]
+-            for key,xv,yv,b in bads:
+-                c=np.full(b.shape,-1e-303);before=c.tobytes()
+-                try:support(c,b,xv,yv)
+-                except FastBoundAssumption as exc:
+-                    if c.tobytes()!=before:raise AssertionError('Rejected bound changed input')
+-                    results.append({'fixture':key,'passed':True,'rejected_without_bound':True,'evidence':exc.evidence})
+-                else:raise AssertionError('Failed normal-weight assumption was accepted: '+key)
+-            xv=np.array([0x0000000000000001],dtype=np.uint64).view(np.float64)
+-            try:support(np.array([[-1e-303]]),np.array([[.3]]),xv,np.array([1e300]))
+-            except FastBoundAssumption:results.append({'fixture':'stored_subnormal_positive_factor_rejected','passed':True})
+-            else:raise AssertionError('Subnormal input factor admitted')
+-            try:boundary_ghost(np.array([[-1e-303]]),np.zeros((2,1)),np.full((2,1),1e-303),np.ones(2),np.array([1e-10]),np.ones(1),.3,.1)
+-            except FastBoundAssumption:results.append({'fixture':'boundary_weight_flush_rejected','passed':True})
+-            else:raise AssertionError('Lost boundary weight accepted')
+-            # Basic mathematical acceptance/refinement rules are independent of
+-            # any PDE outcome and use exact Fraction comparisons.
+-            zero=Interval(Fraction(0),Fraction(0));tiny=Interval(Fraction(1,10**330),Fraction(1,10**329))
+-            if not normalized_gate(zero,Fraction(0))['passed'] or normalized_gate(tiny,Fraction(0))['passed']:raise AssertionError('S0 rule failed')
+-            if not refinement_gate(Interval(Fraction(0),Fraction(4,10**13)),Interval(Fraction(0),Fraction(8,10**13)))['passed']:raise AssertionError('Subfloor rule imposed false trend')
+-            if refinement_gate(Interval(Fraction(2,10**12),Fraction(4,10**12)),Interval(Fraction(25,10**13),Fraction(3,10**12)))['passed']:raise AssertionError('Overlapping decreasing upper bound falsely passed')
+-            if not refinement_gate(Interval(Fraction(2,10**12),Fraction(4,10**12)),Interval(Fraction(1,10**12),Fraction(15,10**13)))['passed']:raise AssertionError('Separated intervals did not prove decline')
+-            results.append({'fixture':'zeroS_floor_separated_refinement_rules','passed':True})
+-            @njit(cache=False)
+-            def status_fault(c,a,b,d,r):return a,b,0.,0.,0,0.,0.,0.,7
+-            @njit(cache=False)
+-            def throw_fault(c,a,b,d,r):
+-                if c>=0.:raise ValueError('Intentional bounded callback fault')
+-                return a,b,0.,0.,0,0.,0.,0.,0
+-            for key,fn,expected in (('fault_status',status_fault,2.),('fault_throw',throw_fault,3.)):
+-                q=wide_fixture();s=q['state'].copy()
+-                try:advance_control(*args(q,s),outlet_c=float(q['outlet']),reaction_kernel=fn,execution=permit(launch,key))
+-                except StepRejected as exc:
+-                    if exc.observation[0,0]!=expected or exc.step_accepted:raise AssertionError('Fault/completion contract failed')
+-                    np.savez_compressed(output/(key+'.npz'),observation=exc.observation,completion=exc.parallel_completion,captured_partial=exc.captured_state)
+-                    results.append({'fixture':key,'passed':True,'captured_fields_partial':True})
+-                else:raise AssertionError('Failed callback accepted')
+-            # Successful and failing transactions start from independent fresh
+-            # fixtures. No output of one step feeds a later method step.
+-            for key,postfail in (('txn_success',False),('txn_post_failure',True)):
+-                q=load_fixture();q['outlet']=np.array(0.);original=q['state'].copy();state=original.copy()
+-                vol=q['vx'][:,None]*q['vy'][None,:];M0=float(np.sum(vol*(q['B0']*state[0]+state[1]+state[2])))
+-                ledger=CaseLedger(initial_mass=M0);before=ledger.record(True)
+-                def fail_after(*unused):raise RuntimeError('Intentional postprocessing rejection')
+-                try:
+-                    accepted=advance_case(state,ledger,state_args(q),name='B',start=0.,step=2*float(q['delta']),
+-                        execution=permit(launch,key),postcheck=fail_after if postfail else None)
+-                except CaseTransactionRejected as exc:
+-                    if not postfail or exc.committed:raise
+-                    results.append({'fixture':key,'passed':True,'posterror_not_committed':True})
+-                else:
+-                    if postfail or accepted.ledger.accepted_steps!=1:raise AssertionError('Transaction outcome wrong')
+-                    results.append({'fixture':key,'passed':True,'trial_only_before_explicit_caller_commit':True})
+-                if not same(state,original) or ledger.record(True)!=before:raise AssertionError('Caller state/ledger changed before commit')
+-            q=tiny_fixture(int(np.asarray(-1e-303).view(np.uint64)));q['Dx'][:]=0.;q['vx'][:]=1e-200;q['vy'][:]=1e-200
+-            original=q['state'].copy();ledger=CaseLedger();before=ledger.record(True)
+-            try:advance_case(q['state'],ledger,state_args(q),name='B',start=0.,step=.2,execution=permit(launch,'txn_assumption_failure'))
+-            except CaseTransactionRejected as exc:
+-                if not isinstance(exc.__cause__,StepRejected) or not exc.__cause__.core_completed:raise AssertionError('Expected post-core assumption rejection')
+-                if not same(q['state'],original) or ledger.record(True)!=before:raise AssertionError('Assumption failure committed state/ledger')
+-                results.append({'fixture':'txn_assumption_failure','passed':True,'postcore_fields_observed_and_uncommitted':True})
+-            else:raise AssertionError('Assumption-failed trial accepted')
+-            # Alias/shape/BC guards remain before compiled array scans.
+-            for key,mutation in (('reject_shape','shape'),('reject_subnormal_BC','BC')):
+-                q=load_fixture()
+-                if mutation=='shape':q['r']=q['r'][:-1].copy()
+-                else:q['inlet']=np.array(np.uint64(0x8000000000000001)).view(np.float64)
+-                try:advance_control(*args(q,q['state'].copy()),outlet_c=float(q['outlet']),execution=permit(launch,key))
+-                except ValueError:results.append({'fixture':key,'passed':True})
+-                else:raise AssertionError('Invalid preflight input admitted')
+-            q=load_fixture();state=q['state'].copy();bad_args=list(args(q,state));bad_args[1]=bad_args[0]
+-            try:advance_control(*bad_args,outlet_c=float(q['outlet']),execution=permit(launch,'reject_alias'))
+-            except ValueError:results.append({'fixture':'reject_alias','passed':True})
+-            else:raise AssertionError('Aliased states admitted')
+-            q=load_fixture()
+-            try:advance_control(*args(q,q['state'].copy()))
+-            except PermissionError:results.append({'fixture':'default_operator_gate','passed':True})
+-            else:raise AssertionError('Default source authorized an operator call')
+-            p0=permit(launch,'gate_reuse');require_call(p0,(1,1),True)
+-            try:require_call(p0,(1,1),True)
+-            except PermissionError:results.append({'fixture':'single_use_preflight_gate','passed':True})
+-            else:raise AssertionError('A preflight permit admitted a trajectory/retry')
+-            from .run_full15h import _run_approved
+-            try:_run_approved({},permit(launch,'gate_no_Model'),'not_a_real_invocation')
+-            except PermissionError:results.append({'fixture':'preflight_cannot_enter_Model_driver','passed':True})
+-            else:raise AssertionError('Preflight entered actual-model driver')
+-        if verified_source()[1]!=digest:raise RuntimeError('Prepared source changed during tests')
+-        report={'passed':True,'scope':'Frozen bounded <=32x24 ONE-STEP equivalence and diagnostic algebra only',
+-            'Model_or_Pressure_constructed':False,'large_grid_or_trajectory_executed':False,'method_selected':False,
+-            'source_manifest_sha256':digest,'launch_sha256':sha(launch),'checks':results,
+-            'runtime':{'executable':sys.executable,'numba_threads':4,'blas_threads':2,'packages':{k:md.version(k) for k in ('numpy','scipy','numba','llvmlite')}},
+-            'output_hashes':{f.name:sha(f) for f in output.glob('*.npz')}}
+-        write(output/'preflight_receipt.json',report);print(json.dumps({'passed':True,'checks':len(results),'output':str(output)}),flush=True)
++        with worker_subnormals() as wfp,flush_subnormals() as mfp:
++            write(output/'actual_FP_runtime.json',{'worker':wfp,'main':mfp,'numba_threads':4,'blas_threads':2})
++            for key,matched in (('eq_fixed',False),('eq_matched',True)):
++                q=load_fixture();d=dense_reference(q);target=d['J0']+.01*d['J1'] if matched else None
++                expected=reference(q,target);state=q['state'].copy()
++                met,cb,extra=op.advance_control(*args(q,state),outlet_c=float(q['outlet']),target_inlet_rate=target,execution=issue_preflight(launch,key))
++                flags=identical((state,met,cb,extra),expected)
++                np.savez_compressed(output/(key+'.npz'),reference_state=expected[0],state=state,reference_metrics=expected[1],metrics=met,
++                    cX=extra['raw_intermediate_c'],aX=extra['raw_intermediate_ca'],bX=extra['raw_intermediate_cp'])
++                checks.append({'check':key,'passed':True,'bitwise':flags})
++            q=load_fixture();d=dense_reference(q);target=d['J0']+.01*d['J1'];expected=reference(q,target)
++            original=op._matched_stages
++            def corrupted_return(*values):
++                result=list(original(*values));result[0]=result[0].copy();result[0][0,4]+=1.
++                return tuple(result)
++            state=q['state'].copy()
++            with patch.object(op,'_matched_stages',corrupted_return):
++                try:op.advance_control(*args(q,state),outlet_c=float(q['outlet']),target_inlet_rate=target,
++                        execution=issue_preflight(launch,'matched_return_postcheck_failure'))
++                except op.StepRejected as exc:
++                    if not exc.core_completed or exc.partial_work or exc.raw_half_fields is None:raise AssertionError('Returned core mislabeled partial')
++                    if not same(state,expected[0]):raise AssertionError('Metric return fault changed physical state')
++                    for value,key in zip(exc.raw_half_fields,('raw_intermediate_c','raw_intermediate_ca','raw_intermediate_cp')):
++                        if not same(value,expected[3][key]):raise AssertionError('Actual returned half field lost')
++                    np.savez_compressed(output/'matched_postcheck_fields.npz',initial=exc.initial_state,state=state,
++                        cX=exc.raw_half_fields[0],aX=exc.raw_half_fields[1],bX=exc.raw_half_fields[2])
++                    checks.append({'check':'matched_postcheck_complete_actual_core_retained','passed':True,'returned_metric_fault_injected':True})
++                else:raise AssertionError('Intentional matching fault accepted')
++            q=load_fixture();q['outlet']=np.array(0.);expected=reference(q);initial=q['state'].copy();state=initial.copy()
++            vol=q['vx'][:,None]*q['vy'][None,:];M0=float(np.sum(vol*(q['B0']*state[0]+state[1]+state[2])))
++            ledger=CaseLedger(initial_mass=M0);before=ledger.record(True)
++            query=HydraulicQueryContext();query.begin(12.,2*float(q['delta']),np.full(q['B0'].shape,9.))
++            def postfail(*unused):raise RuntimeError('Intentional bounded later postcheck')
++            try:txn.advance_case(state,ledger,tuple(args(q,state)[3:]),name='B',start=12.,step=2*float(q['delta']),
++                    execution=issue_preflight(launch,'transaction_postcheck_actual'),postcheck=postfail)
++            except txn.CaseTransactionRejected as exc:
++                if exc.operator_result is None or exc.operator_error is not None:raise AssertionError('Completed result missing')
++                res=exc.operator_result;identical((exc.trial_state,res.metrics,res.inlet,res.extras),expected)
++                if not same(state,initial) or ledger.record(True)!=before:raise AssertionError('Rejected trial committed')
++                if exc.trial_ledger.accepted_steps!=1 or exc.boundary_context['completed_halfsteps']!=2:raise AssertionError('Trial ledger/boundary evidence missing')
++                arrays,scope,metadata=save_failure(output,'actual_postcheck_rejection',exc,query,context(q,'B'))
++                if not same(arrays['transaction_initial_state'],initial) or 'observed_aX' not in arrays:raise AssertionError('Actual initial/half fields missing')
++                checks.append({'check':'actual_postcheck_retains_metrics_cb_extras_trial_ledger_initial_and_half_fields','passed':True})
++            else:raise AssertionError('Intentional postcheck accepted')
++            # NONPHYSICAL stubs below execute no operator or compiled kernel.
++            q=load_fixture();base=q['state'].copy();extra={'raw_intermediate_c':np.full_like(base[0],7.),
++                'raw_intermediate_ca':np.full_like(base[1],8.),'raw_intermediate_cp':np.full_like(base[2],9.),'note':'NONPHYSICAL driver-unit stub'}
++            def stub(*unused,**kw):return np.full((2,26),3.),.123,extra
++            for half in (1,2):
++                state=base.copy();ledger=CaseLedger();before=ledger.record(True);calls=[0]
++                def scalar(*unused):
++                    calls[0]+=1
++                    return (0.,0.,0.,0.,0,0.,0.,0.,7 if calls[0]==half else 0)
++                with patch.object(txn,'advance_control',stub),patch.object(txn,'reaction_stable',scalar):
++                    try:txn.advance_case(state,ledger,tuple(args(q,state)[3:]),name='S',start=12.,step=.2)
++                    except txn.CaseTransactionRejected as exc:
++                        if exc.operator_result is None or exc.boundary_context['completed_halfsteps']!=half-1:raise AssertionError('Partial boundary evidence lost')
++                        arrays,scope,metadata=save_failure(output,'NONPHYSICAL_boundary_failure_'+str(half),exc,query,context(q))
++                        if not same(arrays['observed_cX'],extra['raw_intermediate_c']):raise AssertionError('Complete returned stub half field lost')
++                    else:raise AssertionError('Boundary failure accepted')
++                if not same(state,base) or ledger.record(True)!=before:raise AssertionError('Boundary failure committed')
++                checks.append({'check':'boundary_partial_failure_'+str(half),'passed':True,'NONPHYSICAL_unit_stub':True})
++            class RejectLedger(CaseLedger):
++                def clone(self):return copy.deepcopy(self)
++                def apply(self,*unused):self.cumulative[0]=123.;raise RuntimeError('Intentional partial ledger failure')
++            state=base.copy();ledger=RejectLedger();before=ledger.record(True)
++            with patch.object(txn,'advance_control',stub),patch.object(txn,'reaction_stable',lambda *unused:(0.,0.,0.,0.,0,0.,0.,0.,0)):
++                try:txn.advance_case(state,ledger,tuple(args(q,state)[3:]),name='SM',start=12.,step=.2)
++                except txn.CaseTransactionRejected as exc:
++                    arrays,scope,metadata=save_failure(output,'NONPHYSICAL_ledger_failure',exc,query,context(q,'SM'))
++                    if metadata['trial_ledger']['cumulative'][0]!=123. or exc.operator_result is None:raise AssertionError('Actual partial ledger lost')
++                else:raise AssertionError('Ledger failure accepted')
++            if not same(state,base) or ledger.record(True)!=before:raise AssertionError('Ledger failure committed')
++            checks.append({'check':'ledger_partial_failure_retains_complete_result','passed':True,'NONPHYSICAL_unit_stub':True})
++            query=HydraulicQueryContext();query.begin(10.,2.,np.full((2,2),1.))
++            query.observe('q_mid',np.full((2,2),22.),11.,'Previous midpoint');query.observe('q_end',np.full((2,2),33.),12.,'Previous endpoint')
++            query.begin(12.,2.,np.full((2,2),44.));query.request('q_mid',13.)
++            arrays,scope,metadata=collect_failure(RuntimeError('NONPHYSICAL midpoint failure'),query,None)
++            if set(arrays)!={'background_q_start'} or metadata['hydraulic_query_context']['pending_query']['returned']:raise AssertionError('Stale query field reused')
++            query.observe('q_mid',np.full((2,2),55.),13.,'Synthetic current midpoint');query.request('q_end',14.)
++            arrays,scope,metadata=save_failure(output,'NONPHYSICAL_query_failure',RuntimeError('Endpoint failure'),query,None)
++            if set(arrays)!={'background_q_start','background_q_mid'} or scope['background_q_mid']['time_s']!=13.:raise AssertionError('Availability/timestamp incorrect')
++            checks.append({'check':'query_reset_and_actual_availability_timestamps','passed':True,'NONPHYSICAL_unit':True})
++            for name in ('S','SM'):
++                case=context(q,name);arrays,scope,metadata=collect_failure(RuntimeError('NONPHYSICAL case failure'),query,case)
++                for key,pos in zip(FLOW_ARRAY_NAMES,FLOW_ARRAY_POSITIONS):
++                    if arrays['case_input_'+key] is not case.flow_args[pos]:raise AssertionError('Selected case input replaced')
++                if metadata['failed_case_call_context']['hydraulic_mode']!='steady':raise AssertionError('Steady role lost')
++            checks.append({'check':'S_SM_exact_selected_arrays_cb_target_roles','passed':True,'NONPHYSICAL_unit':True})
++            norms={'F1':1.2345678901234567,'F2':4.567890123456789}
++            for name in REFERENCE_CASES+CONTROL_CASES:
++                meta=compatible_metadata(name,norms)
++                if meta['source']['shaped_flux_normalization']!=norms.get(name):raise AssertionError('Actual normalization lost')
++                if not {'kind','matched_reference','phi_s_inv','shaped_flux_normalization','switch_time_s'}.issubset(meta['source']):raise AssertionError('Compatible metadata missing')
++            checks.append({'check':'all15_compatible_metadata_with_actual_Fnorm','passed':True,'metadata_only':True})
++            from .run_full15h import main as driver_main,_run_approved
++            from .launch_full15h import main as launcher_main
++            for fn in (driver_main,launcher_main):
++                try:fn([])
++                except PermissionError:pass
++                else:raise AssertionError('Default actual execution gate open')
++            try:_run_approved({},issue_preflight(launch,'gate_no_Model'),'not_a_real_invocation')
++            except PermissionError:pass
++            else:raise AssertionError('Preflight entered model producer')
++            try:op.advance_control(*args(q,q['state'].copy()))
++            except PermissionError:pass
++            else:raise AssertionError('Default operator gate open')
++            checks.append({'check':'default_driver_launcher_operator_and_actual_context_denial','passed':True})
++        if verified_source()[1]!=digest:raise RuntimeError('Source changed during tests')
++        receipt={'passed':True,'source_manifest_sha256':digest,'launch_sha256':sha(launch),'checks':checks,
++            'scope':'Independent <=32x24 ONE-STEP fixtures and nonphysical driver-unit witnesses only',
++            'Model_Pressure_or_large_grid_constructed':False,'trajectory_or_multistep_executed':False,
++            'production_or_method_selected':False,'output_hashes':{f.name:sha(f) for f in output.iterdir() if f.suffix in ('.npz','.json')}}
++        write(output/'preflight_receipt.json',receipt);print(json.dumps({'passed':True,'checks':len(checks),'output':str(output)}),flush=True)
+     except BaseException as exc:
+         write(output/'failure_receipt.json',{'passed':False,'exception':repr(exc),'traceback':traceback.format_exc(),
+-            'source_manifest_sha256':digest,'completed_checks':results,'no_Model_or_Pressure':True})
++            'source_manifest_sha256':digest,'completed_checks':checks,'no_Model_or_Pressure':True})
+         raise
+-
+ if __name__=='__main__':main()
+--- v1/README.md
++++ v2/README.md
+@@ -15,3 +15,6 @@
+ Every case advances on working state and ledger copies. Numerical guards, fast diagnostics, boundary phase updates and postchecks finish before caller commit. Errors preserve actual observed, partial and unobserved scope; mixed-case accepted times are explicit. Native summary/NPZ/CSV outputs remain compatible, with actual clocks, compact lossless all-call support records, exact rational cumulative ledgers and separate artifact/mass gates.
+ 
+ CLI schemas can be inspected from the stage directory with `python -m solver_adi_kinetic_extension_v1.launch_full15h --schema`. Actual execution requires a later specific approval and new isolated output. Source/preflight proof and receipt paths are recorded in `production_source_manifest.json`; no performance or full-PDE accuracy claim follows from bounded tests.
++
++
++Source version 2 resolves API review K1/K2 and A1-A4. It retains version1 as tested under manifest6880 and receiptbadc8; original production-source math is reused only through exact hashes. The future launcher defaults to a short project-root cache. Query evidence resets before each actual hydraulic query; selected steady/transient case inputs and actual scalar targets are distinct from background flow. Rejected transactions retain returned operator fields/metrics/cb/extras, actual trial ledger, initial working state and partial boundary-update context. Complete matched-stage returns are marked observed before matching postchecks. Compatible case/source metadata includes the actual computed shaped normalization. No actual-model authorization is supplied.
+--- v1/run_full15h.py
++++ v2/run_full15h.py
+@@ -104,10 +104,11 @@
+     import gzip,importlib.metadata as md
+     import numpy as np
+     from .clock import make_schedule,PROFILE
+-    from .case_schema import REFERENCE_CASES,CONTROL_CASES,validate_cases,source_value,definition
++    from .case_schema import REFERENCE_CASES,CONTROL_CASES,validate_cases,source_value,definition,compatible_metadata
+     from .kinetic_parameters import parameters_with_controls
+     from .campaign_ledger import CaseLedger
+     from .transaction import advance_case
++    from .failure_evidence import HydraulicQueryContext,CaseCallContext,collect_failure
+     from .fast_artifacts import record_tree,exact,Interval
+     from .transport_control import EVENT_NAMES
+     # Local immutable libraries are imported only after actual execution gates.
+@@ -153,11 +154,12 @@
+     write_json(output/'invocation_and_source_receipt.json',{'job':job,'source_manifest_sha256':manifest_sha,
+         'execution_approval_sha256':permit.approval_sha256,'invocation_sha256':sha(invocation_path),
+         'reference_config_sha256':config_hash,'reference_sources':reference_sources,'method_id':METHOD_ID,
+-        'physical_policy':policy,'all_fields_unobserved_until_constructed':True})
++        'physical_policy':policy,'source_shaped_flux_normalizations':dict(Fnorm),'all_fields_unobserved_until_constructed':True})
+     model=None;pressure=None;states={};ledgers={};histories={n:[] for n in names};snapshots={n:{} for n in names};flow={}
+     case_starts={n:[] for n in names};case_steps={n:[] for n in names};new_forcing={k:[] for k in ('J_B','J_V','J_I','cb_B','cb_V','cb_I')}
+     t=0.;completed=0;current_case=None;commit_phase='before_model';last_history=-1e20;event_index=0;last_log=time.perf_counter()
+     q0=qm=q1=B0=Bh=B1=wx=wy0=wy1=None
++    query_context=HydraulicQueryContext();case_context=None
+ 
+     def source_at(n,time,side='right'):
+         return source_value(n,time,p.c_inlet,ledgers[n].maxima['last_cb'],side)
+@@ -192,14 +194,14 @@
+         save_outputs()
+ 
+     def record(force=False):
+-        nonlocal last_history,event_index,last_log,current_case,commit_phase
++        nonlocal last_history,event_index,last_log,current_case,commit_phase,case_context
+         event=event_index<len(events) and abs(t-events[event_index])<1e-7
+         sample=1. if t<=800 or 18000<=t<=18800 else 8.
+         due=force or event or t-last_history>=sample-1e-8
+         if time.perf_counter()-last_log>=30:
+             print(f'{output.name}: {t/3600:.4f}/{stop/3600:g}h',flush=True);last_log=time.perf_counter()
+         if not due:return
+-        commit_phase='recording';current_case=None
++        commit_phase='recording';current_case=None;case_context=None
+         B=p.porosity+p.storage*q0
+         wnow=p.storage*hydraulics.flux(q0,model.pxa,model.pxb,0,p.p_inlet-p.p_ambient)
+         if event:
+@@ -234,6 +236,7 @@
+         # FIRST actual constructors in this module, behind all runtime gates.
+         model=Model(p,x,y,all_cases=False)
+         shape=model.q.shape;vol=model.vx[:,None]*model.vy[None,:];q0=np.zeros(shape)
++        query_context.observe('q_initial',q0,0.,'Actual newly initialized pressure field')
+         DxI=np.full_like(model.Dx[0],config['Dref_m2_s']);DyI=np.full_like(model.Dy[0],config['Dref_m2_s'])
+         states={n:np.zeros((3,*shape)) for n in names};ledgers={n:CaseLedger() for n in names}
+         params={n:parameters_with_controls(model.r,kd=config['passive_desorption_kd_s_inv'] if n in ('P','UP') else 0.,adsorbed_decay=n!='A0') for n in names}
+@@ -245,12 +248,30 @@
+             for count,(start,step) in enumerate(zip(starts,steps)):
+                 if t>=stop:break
+                 if abs(t-start)>1e-8:raise ValueError('Actual shared clock drift')
+-                delta=float(step/2);tm=float(t+delta);qm=pressure.at(tm);q1=pressure.at(float(t+step))
++                current_case=None;case_context=None;commit_phase='hydraulic_queries'
++                qm=q1=B0=Bh=B1=wx=wy0=wy1=None
++                query_context.begin(t,float(step),q0)
++                delta=float(step/2);tm=float(t+delta)
++                query_context.request('q_mid',tm);qm=pressure.at(tm)
++                query_context.observe('q_mid',qm,tm,'Actual returned pressure midpoint query')
++                query_context.request('q_end',float(t+step));q1=pressure.at(float(t+step))
++                query_context.observe('q_end',q1,float(t+step),'Actual returned pressure endpoint query')
++                query_context.phase='hydraulic_flux_construction';commit_phase='hydraulic_flux_construction'
+                 wx=p.storage*hydraulics.flux(qm,model.pxa,model.pxb,0,p.p_inlet-p.p_ambient)
+-                wy0=p.storage*hydraulics.flux(q0,model.pya,model.pyb,1);wy1=p.storage*hydraulics.flux(q1,model.pya,model.pyb,1)
+-                B0=p.porosity+p.storage*q0;Bh=p.porosity+p.storage*qm;B1=p.porosity+p.storage*q1
++                query_context.observe('wx_mid',wx,tm,'Actual transient midpoint X-face flux')
++                wy0=p.storage*hydraulics.flux(q0,model.pya,model.pyb,1)
++                query_context.observe('wy_start',wy0,t,'Actual transient start Y-face flux')
++                wy1=p.storage*hydraulics.flux(q1,model.pya,model.pyb,1)
++                query_context.observe('wy_end',wy1,float(t+step),'Actual transient end Y-face flux')
++                B0=p.porosity+p.storage*q0
++                query_context.observe('B_start',B0,t,'Actual transient start content')
++                Bh=p.porosity+p.storage*qm
++                query_context.observe('B_half',Bh,tm,'Actual transient half content')
++                B1=p.porosity+p.storage*q1
++                query_context.observe('B_end',B1,float(t+step),'Actual transient end content')
++                query_context.phase='hydraulics_available'
+                 for n in names:
+-                    current_case=n;commit_phase='trial';ss=n in ('S','SM');variable=n in ('V','VM','VMI')
++                    current_case=n;case_context=None;commit_phase='case_input_selection';ss=n in ('S','SM');variable=n in ('V','VM','VMI')
+                     dx,dy=(DxI,DyI) if n=='I' else (model.Dx[int(variable)],model.Dy[int(variable)])
+                     b0,bh,b1=(steady_data['B_ss'],)*3 if ss else (B0,Bh,B1)
+                     wxn,wyn0,wyn1=(steady_data['wx'],steady_data['wy'],steady_data['wy']) if ss else (wx,wy0,wy1)
+@@ -260,13 +281,19 @@
+                     elif n in ('F1','F2'):target=float(Fnorm[n]*(-np.expm1(-(.001 if n=='F1' else .0005)*tm))*forcing['J_B'][count])
+                     cb=source_at(n,tm)
+                     flow_args=(wxn,wyn0,wyn1,dx,dy,model.hx,model.hy,model.vx,model.vy,model.f,delta,cb,params[n],b0,bh,b1)
++                    meta=compatible_metadata(n,Fnorm)
++                    case_context=CaseCallContext(n,t,float(step),float(cb),target,meta['hydraulic_mode'],meta['dispersion'],flow_args)
++                    commit_phase='trial'
+                     accepted=advance_case(states[n],ledgers[n],flow_args,name=n,start=t,step=float(step),target=target,execution=permit)
++                    case_context.status='accepted_transaction_before_caller_commit'
+                     encoded=json.dumps(clean(call_record(n,count,t,float(step),accepted.extras)))+'\n'
+                     # Only a fully accepted operator+postcheck trial commits.
+                     states[n]=accepted.state;ledgers[n]=accepted.ledger;commit_phase='committed'
++                    case_context.status='committed'
+                     case_starts[n].append(float(start));case_steps[n].append(float(step))
+                     if phase=='reference':new_forcing['J_'+n].append(float(accepted.extras['inlet_net_rate']));new_forcing['cb_'+n].append(float(accepted.inlet))
+                     trace_stream.write(encoded);commit_phase='recorded'
++                current_case=None;case_context=None;commit_phase='global_pressure_commit'
+                 q0=q1.copy();t=float(t+step);completed=count+1
+                 for boundary in (800.,18000.,18160.):
+                     if abs(t-boundary)<1e-7:t=boundary
+@@ -297,7 +324,8 @@
+                 reaction_parameters=params[n].tolist(),definition=definition(n),artifact_gates=final_gates[n],
+                 clean_water_positive_boundary_native=l.clean_water_positive_boundary_native,
+                 clean_water_ghost_interval=l.clean_water_ghost_interval.record(True),clean_water_physical_new_loading_claimed=False,
+-                complete_array_domain_scans=3*l.accepted_steps,expected_completed_callbacks=2*shape[0]*shape[1]*l.accepted_steps)
++                complete_array_domain_scans=3*l.accepted_steps,expected_completed_callbacks=2*shape[0]*shape[1]*l.accepted_steps,
++                **compatible_metadata(n,Fnorm))
+         write_json(output/'artifact_final_gates.json',final_gates)
+         hashes={p.name:sha(p) for p in output.iterdir() if p.suffix in ('.npz','.csv','.gz','.json') and p.name!='summary.json'}
+         summary=dict(status='complete guarded numerical production; independent convergence/accuracy audit still required',
+@@ -306,7 +334,7 @@
+             complete_phase_case_set=complete_case_set,
+             source_manifest_sha256=manifest_sha,default_scalar_sha256=manifest['default_scalar_sha256'],source_directory_relative_to_stage=HERE.relative_to(STAGE).as_posix(),
+             reference_config_sha256=config_hash,reference_sources=reference_sources,reference_path_relative_to_stage=reference.relative_to(STAGE).as_posix() if reference else None,
+-            temporal_schedule=PROFILE,actual_clock_sha256=sha(output/'transport_clock.npz'),data_hashes=hashes,
++            temporal_schedule=PROFILE,source_shaped_flux_normalizations=dict(Fnorm),actual_clock_sha256=sha(output/'transport_clock.npz'),data_hashes=hashes,
+             pressure_stats=pressure.stats,steady_stats=steady_data['stats'] if steady_data else None,mesh_nodes=[len(x),len(y)],
+             effective_inlet_width=float(np.dot(model.f,model.vy)),Dref_interpretation=policy['Dref_interpretation'],
+             runtime=dict(python=sys.version,executable=sys.executable,threads=str(permit.numba_threads),blas_threads=str(permit.blas_threads),
+@@ -321,21 +349,11 @@
+         if trace_stream is not None:
+             try:trace_stream.close()
+             except BaseException:pass
+-        arrays={};scope={}
+-        for key,value in (('q_start',q0),('q_mid',qm),('q_end',q1),('B_start',B0),('B_half',Bh),('B_end',B1),('wx',wx),('wy_start',wy0),('wy_end',wy1)):
+-            if value is not None:arrays[key]=value;scope[key]='Actual available input field'
++        arrays,scope,failure_metadata=collect_failure(exc,query_context,case_context)
+         for n in states:
+             arrays[n+'_last_committed_state']=states[n]
+             arrays[n+'_last_committed_cumulative']=ledgers[n].cumulative
+             arrays[n+'_last_committed_gross']=ledgers[n].gross
+-        if hasattr(exc,'trial_state'):
+-            arrays['failed_trial_state']=exc.trial_state;scope['failed_trial_state']='Unaccepted trial; may be partial'
+-            oe=exc.operator_error
+-            if oe is not None:
+-                arrays['operator_observation']=oe.observation;arrays['operator_completion']=oe.parallel_completion
+-                arrays['operator_capture']=oe.captured_state;scope['operator_capture']=oe.captured_state_role
+-                if oe.raw_half_fields is not None:
+-                    for tag,value in zip(('cX','aX','bX'),oe.raw_half_fields):arrays['observed_'+tag]=value;scope['observed_'+tag]='Actual complete algorithmic half-stage'
+         try:
+             if arrays:np.savez_compressed(output/'failure_fields.npz',**arrays)
+             write_json(output/'failure.json',dict(status='failed or stopped; retained',full15h_result=False,accepted_result=False,
+@@ -343,7 +361,7 @@
+                 case_accepted_counts={n:l.accepted_steps for n,l in ledgers.items()},case_accepted_end_times={n:l.accepted_end_time for n,l in ledgers.items()},
+                 case_ledgers={n:l.record(True) for n,l in ledgers.items()},field_scope=scope,
+                 state_arrays_unobserved_if_missing=True,source_manifest_sha256=manifest_sha,execution_approval_sha256=permit.approval_sha256,
+-                pinned_runtime_inputs=dynamic_inputs))
++                pinned_runtime_inputs=dynamic_inputs,actual_failure_context=record_tree(failure_metadata,True)))
+         except BaseException as capture_error:
+             print('Failure capture itself failed: '+repr(capture_error),file=sys.stderr,flush=True)
+         raise
+--- v1/transaction.py
++++ v2/transaction.py
+@@ -12,29 +12,46 @@
+     inlet:float
+     extras:dict
+ 
++@dataclass
++class CompletedOperatorResult:
++    """Actual returned core/postdiagnostic result, still an unaccepted trial."""
++    metrics:np.ndarray
++    inlet:float
++    extras:dict
++
+ class CaseTransactionRejected(ValueError):
+-    def __init__(self,cause,name,start,step,trial_state,trial_ledger,operator_error=None):
++    def __init__(self,cause,name,start,step,trial_state,trial_ledger,operator_error=None,
++            operator_result=None,boundary_context=None,initial_state=None):
+         super().__init__(str(cause));self.original_exception_type=type(cause).__name__
+         self.case_name=name;self.start_time=start;self.step=step;self.trial_state=trial_state
+         self.trial_ledger=trial_ledger;self.operator_error=operator_error;self.committed=False
++        self.operator_result=operator_result;self.boundary_context=boundary_context
++        self.initial_state=initial_state
+ 
+ def advance_case(state,ledger,flow_args,*,name,start,step,target=None,execution=None,postcheck=None):
+     """flow_args follow advance_control AFTER the three mutable state planes."""
+     if postcheck is not None and (execution is None or execution.role!='bounded_one_step_preflight'):
+         raise PermissionError('Fault/postcheck injection is only authorized in bounded source preflights')
+-    trial=state.copy();trial_ledger=ledger.clone();operator_error=None
++    trial=state.copy();trial_ledger=ledger.clone();operator_error=None;operator_result=None
++    boundary_context={'started':False,'completed_halfsteps':0,'input':ledger.boundary.tolist(),
++        'current':ledger.boundary.tolist(),'last_returned_scalar_result':None}
+     try:
+         metrics,cb,extra=advance_control(*trial,*flow_args,start_time=start,target_inlet_rate=target,execution=execution)
++        operator_result=CompletedOperatorResult(metrics,cb,extra)
+         r=flow_args[12];boundary=trial_ledger.boundary.copy()
+         # Boundary reservoirs have zero storage; their phase states are still
+         # checked through the exact reviewed default scalar and explicit status.
++        boundary_context['started']=True
+         for unused in range(2):
+             result=reaction_stable(cb,float(boundary[0]),float(boundary[1]),step/2.,r)
++            boundary_context['last_returned_scalar_result']=list(result)
+             if result[-1]!=0:raise ValueError('Boundary reservoir scalar status '+str(result[-1]))
+             boundary[:]=(result[0],result[1])
++            boundary_context['completed_halfsteps']+=1;boundary_context['current']=boundary.tolist()
+         trial_ledger.apply(metrics,cb,extra,name,start,step,target,r,boundary)
+         if postcheck is not None:postcheck(trial,trial_ledger,metrics,cb,extra)
+         return AcceptedCase(trial,trial_ledger,metrics,cb,extra)
+     except BaseException as exc:
+         operator_error=exc if hasattr(exc,'observation') else None
+-        raise CaseTransactionRejected(exc,name,start,step,trial,trial_ledger,operator_error) from exc
++        raise CaseTransactionRejected(exc,name,start,step,trial,trial_ledger,operator_error,
++            operator_result,boundary_context,state.copy()) from exc
+--- v1/transport_control.py
++++ v2/transport_control.py
+@@ -434,13 +434,14 @@
+         verify_domain(c,a,b,parameters,1,start_time,delta,start_time,info,capture)
+         if target is None:
+             actual=inlet_c;metrics,left,right,events,cX,extension_events,aX,bX=_fixed_stages(*args,actual,*tail)
++            core_completed=True;half_fields=(cX,aX,bX)
+             J0,J1=np.nan,np.nan;residual=0.;scale=0.
+         else:
+             metrics,left,right,events,actual,J0,J1,cX,extension_events,aX,bX=_matched_stages(*args,target,*tail)
++            core_completed=True;half_fields=(cX,aX,bX)
+             rate=float((metrics[0,4]+metrics[0,5])/delta);residual=rate-target
+             scale=abs(J0)+abs(actual*J1)+abs(target)+1e-300
+             if abs(residual)>max(4096*np.finfo(float).eps*scale,1e-30):raise ArithmeticError('Applied inlet rate misses the target')
+-        core_completed=True;half_fields=(cX,aX,bX)
+         if not np.isfinite(metrics).all():raise ValueError('Nonfinite returned metrics')
+         metrics[:,14:18]=hyd
+         gross=_gross_boundaries(left,right,wx_mid,Dx_faces,hx,vy,inlet_fraction,actual,outlet_c,parameters[0],delta)

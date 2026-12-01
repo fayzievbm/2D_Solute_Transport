@@ -1,0 +1,10 @@
+{
+  "wx": {
+    "maximum_absolute_m_s": 0.0001902863691536896,
+    "linear_threshold_m_s": 1.902863691536896e-07
+  },
+  "wy": {
+    "maximum_absolute_m_s": 8.911160387730575e-05,
+    "linear_threshold_m_s": 8.911160387730576e-08
+  }
+}

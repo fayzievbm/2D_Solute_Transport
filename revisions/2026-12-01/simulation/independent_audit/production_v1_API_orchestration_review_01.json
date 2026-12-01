@@ -1,0 +1,99 @@
+{
+  "status": "CHANGES_REQUIRED_SOURCE_REVIEW_ONLY_NO_EXECUTION_ACCEPTANCE",
+  "review_date": "2026-11-25",
+  "reviewer_scope": "Independent production API, orchestration, transactions, failure evidence, forcing provenance and execution guards; no physical-kernel or fast-bound mathematical recertification",
+  "method_id": "adi_kinetic_extension_v1",
+  "source_manifest_relative_to_stage": "solver_adi_kinetic_extension_v1/production_source_manifest.json",
+  "source_manifest_sha256": "6880a098c6e170fb861f7f70cc4d57087b75a10cb4746d4b5db66be564d8a022",
+  "preflight_receipt_relative_to_stage": "verification/production_source_preparation/results/preflight_v1_02/preflight_receipt.json",
+  "preflight_receipt_sha256": "badc8ed590bfff0630455395b99c206ce541e9174256bc613e24b6780a26b3ff",
+  "production_source_review_passed": false,
+  "actual_model_execution_authorized": false,
+  "method_selected": false,
+  "known_pending_findings_confirmed": [
+    {
+      "id": "K1",
+      "file": "solver_adi_kinetic_extension_v1/launch_full15h.py",
+      "lines": [48],
+      "finding": "The future launcher still defaults NUMBA_CACHE_DIR to the long stage path. The coordinator identified this as exceeding the supported cache-path budget; this review confirms the unchanged assignment, without attempting compilation.",
+      "requested_remedy": "Use the coordinator-approved short project-root cache path and record the actual effective cache path."
+    },
+    {
+      "id": "K2",
+      "file": "solver_adi_kinetic_extension_v1/run_full15h.py",
+      "lines": [331, 338, 344],
+      "finding": "Failure serialization omits the actual exc.trial_ledger and operator_error.initial_state retained by the exceptions, although output_schema.json line 19 promises all trial ledgers and initial working states.",
+      "requested_remedy": "Serialize the actual retained trial ledger and operator initial state with exact accepted/unaccepted and observed scope."
+    }
+  ],
+  "additional_material_findings": [
+    {
+      "id": "A1",
+      "priority": "P1",
+      "title": "Save the actual case and hydraulic query context on failure",
+      "file": "solver_adi_kinetic_extension_v1/run_full15h.py",
+      "lines": [248, 253, 255, 256, 262, 325, 326, 342],
+      "trigger": "An S/SM case fails, or a later pressure.at/flux construction fails before entering the case loop.",
+      "finding": "The serializer labels transient globals B0/Bh/B1 and wx/wy0/wy1 as actual available input fields. S/SM actually receive steady_data fields selected at lines 255-256, which are not retained as failed-case inputs. In addition, per-step qm/q1/B/flux values, current_case and commit_phase are not cleared before hydraulic queries. A query failure can therefore report the previous case/phase and save prior-step fields under current q_mid/q_end names without their actual query times. The failed call's cb, target, reaction parameters and selected dispersion/input arrays are also absent.",
+      "requested_remedy": "Establish an explicit hydraulic-query phase with current_case null, actual query timestamps and per-field availability before each query. Retain the exact selected case flow_args/scalars before advance_case, and serialize those separately from available transient background fields. Do not label a prior query as a current observed field.",
+      "verification": "Static control-flow and data-flow inspection only; no pressure/model/operator execution."
+    },
+    {
+      "id": "A2",
+      "priority": "P1",
+      "title": "Retain the completed operator result when later transaction checks fail",
+      "file": "solver_adi_kinetic_extension_v1/transaction.py",
+      "lines": [16, 19, 27, 31, 35, 36, 39, 40],
+      "trigger": "The operator returns successfully, then the algebraic boundary scalar, CaseLedger.apply, or a permitted bounded postcheck rejects the trial.",
+      "finding": "metrics, actual cb and extra (including complete actual raw half fields) already exist after line 27. CaseTransactionRejected retains only trial_state/trial_ledger and an operator_error when the cause itself has observation. For a post-operator failure operator_error is null, so the completed half fields, returned metrics and applied inlet/diagnostics are discarded before the driver can serialize them. The existing txn_post_failure test checks rollback but does not check retained evidence.",
+      "requested_remedy": "Attach the completed operator result/context to CaseTransactionRejected as soon as it becomes available, preserve actual partial boundary update context where applicable, and serialize its actual observed half state and diagnostics on later rejection. Extend bounded evidence checks without adding any trajectory.",
+      "verification": "Static exception and local-variable lifetime inspection only."
+    },
+    {
+      "id": "A3",
+      "priority": "P2",
+      "title": "Mark returned matched stages complete before the matching postcheck",
+      "file": "solver_adi_kinetic_extension_v1/transport_control.py",
+      "lines": [439, 440, 441, 442, 443, 487],
+      "trigger": "_matched_stages returns complete actual cX/aX/bX, then the applied-rate residual check at line 442 rejects.",
+      "finding": "core_completed and half_fields are assigned only after the residual check. This rejection is therefore wrapped with core_completed false and raw_half_fields null even though the entire core returned and its actual half fields are available in locals. StepRejected.partial_work then incorrectly says the core was partial and the returned half state is lost.",
+      "requested_remedy": "Record core completion and the returned half fields immediately after the compiled stage call returns, before any subsequent residual or diagnostic postcheck. Preserve their unaccepted but completely observed scope on rejection.",
+      "verification": "Static matched-branch ordering inspection only."
+    },
+    {
+      "id": "A4",
+      "priority": "P2",
+      "title": "Preserve source normalization metadata and compatible case metadata",
+      "file": "solver_adi_kinetic_extension_v1/run_full15h.py",
+      "lines": [148, 149, 151, 260, 285, 297, 300, 303],
+      "finding": "The producer computes actual F1/F2 normalization Fnorm and uses it in applied loading, but never writes it into summary or another metadata artifact. Original compatible per-case hydraulic_mode, dispersion and source fields (source kind, phi, shaped_flux_normalization and switch time) were replaced by definition. Existing source-history/manuscript readers require those fields, for example manuscript_support/source_history_ledger.py line 28, plot_stage3.py line 218 and build_stage3_manuscript.py line 661. The definition describes the control but does not record the actual floating normalization used.",
+      "requested_remedy": "Record actual Fnorm and source parameters, and preserve compatible per-case metadata or supply an explicitly reviewed new-method adapter. Keep all new source/runtime/acceptance pins and do not make old unsafe outcome acceptance compatible by implication.",
+      "verification": "Static producer field inspection and read-only search of consuming code; no manuscript or figure generated."
+    }
+  ],
+  "checked_without_additional_material_findings": [
+    "Source manifest and all 33 declared source file hashes match; all 40 immutable-input hashes match; Python source AST parsing succeeds.",
+    "The cited bounded preflight receipt hash matches the supplied pin; its outcomes were read, not rerun or generalized to real-model accuracy.",
+    "Driver default entry, launcher default entry and public require_call with no permit reject with PermissionError before computational imports, output or child creation.",
+    "Execution jobs require a pinned independently accepted source review, exact requested job equality, fixed physical horizon/method/shared clock, isolated output root, backend declaration and fresh-reference input seals.",
+    "The normal launcher validates the coordinator resource slot and actual prechild RAM before launch record and child creation.",
+    "Controls validate full fresh BVI reference method/source, physical parameters/config, level/dt/profile/backend, complete actual forcing clocks and file hashes before constructing Model/Pressure.",
+    "State and ledger copies remain uncommitted on rejection; accepted per-case times and counts are separate from common accepted global time.",
+    "Final physical mass uses uncorrected residual maxima and campaign S; artifact final gates are separate. No E subtraction or per-step normalization gate was found in the orchestration reviewed."
+  ],
+  "read_only_negative_checks": {
+    "runtime": "C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt/dependencies/python/python.exe",
+    "dependency_overlay": "C:/Users/Lenovo/.codex/visualizations/2026/11/17/01a1ea55-d6d0-7a72-ae28-d87f2ad310f8/convergence_python",
+    "driver_default_no_approval": "PermissionError: Source preparation is not actual-model execution approval",
+    "launcher_default_no_approval": "PermissionError: No actual production launch authorized by source preparation",
+    "public_operator_permit_gate_only": "PermissionError: No operator execution permit; preparation alone never authorizes model runs",
+    "no_numpy_numba_or_legacy_model_module_imported": true,
+    "initial_environment_probe": "One read-only verified_source probe without the specified dependency overlay stopped at missing scipy metadata; repeating with the supplied overlay passed. No numerical module or operator was imported or executed by either probe."
+  },
+  "limits": [
+    "No production source modified, Model or Pressure constructed, operator run, real grid evaluated, trajectory or multi-step simulation executed, or success approval created.",
+    "No source review acceptance is issued while the known and additional findings remain unresolved.",
+    "Physical AST/fast-bound mathematics are assigned to the separate step3_audit review; the present API review is not a substitute.",
+    "Actual launch resource operation, long-running failure serialization and numerical convergence cannot be proven by this static/default-denial review."
+  ]
+}

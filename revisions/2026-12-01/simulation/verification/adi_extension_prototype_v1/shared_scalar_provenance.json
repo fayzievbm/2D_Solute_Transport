@@ -1,0 +1,10 @@
+{
+  "source_relative_to_stage": "solver_BE_Lie_prototype_v1/reaction_stable.py",
+  "copy_relative_to_stage": "verification/adi_extension_prototype_v1/reaction_stable.py",
+  "sha256": "c11a2734a7391b3032742d3e0b6e487c51eecbe40e6683e885042a85ceaa2718",
+  "review_relative_to_stage": "independent_audit/shared_reaction_c11_review_02/shared_scalar_review.json",
+  "review_sha256": "b7eab691ddf4ce320d63c81145df149f76b393eab7c3a9de9c62f31f149d41f0",
+  "policy": "Frozen byte copy; no mutable live module import",
+  "source_smalltest_only": true,
+  "PDE_campaign_authorized": false
+}

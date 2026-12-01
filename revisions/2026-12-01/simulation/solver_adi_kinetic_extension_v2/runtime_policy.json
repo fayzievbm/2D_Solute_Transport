@@ -1,0 +1,12 @@
+{
+  "verified_architecture": "x86-64",
+  "verified_platform": "win32",
+  "python_version": "3.12.14",
+  "packages": {"numpy": "2.5.5", "scipy": "1.18.1", "numba": "0.68.1", "llvmlite": "0.50.0"},
+  "FP_contract": "Original UCRT main and all-worker FTZ/DAZ contexts; controls restored afterward; no rounding-mode, power or priority changes",
+  "blas_threads": 2,
+  "source_preflight_numba_threads": 4,
+  "actual_job_numba_threads": "Specific later approval,4or8",
+  "unreviewed_backend_changes_allowed": false,
+  "note": "This is the backend proven by the supplied records. Another runtime/platform requires separate verification, not an unchanged-output claim."
+}

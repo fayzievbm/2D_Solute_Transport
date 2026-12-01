@@ -1,0 +1,322 @@
+{
+  "created_utc": "2026-11-30T18:35:17.223992+00:00",
+  "accepted_evidence_sha256": "17c5b2e5cc678d20a4ca7c8b0d687b46f9c085e0387890b0fc35386552241f85",
+  "sources_checked": {
+    "reviewer_revision_2026/step3_mechanisms/runs/adi_kinetic_extension_v1/reference_L2_dt2_v1/B_snapshots.npz": "d7a87cf6ad303bef7333bbf0fb9588629484114b65be7554ab3c00db27eb0df3",
+    "reviewer_revision_2026/step3_mechanisms/runs/adi_kinetic_extension_v1/reference_L2_dt2_v1/B_history.csv": "2d8dffa87fbca35c9057d2b9ca10d84a52fedc071b75a48b346ea045654b8148",
+    "reviewer_revision_2026/step3_mechanisms/runs/adi_kinetic_extension_v1/reference_L2_dt2_v1/V_snapshots.npz": "f41da3e99d9f39b4f45f10d7ff5969fbcaf75df5e951e99e61eabd1b7d10281c",
+    "reviewer_revision_2026/step3_mechanisms/runs/adi_kinetic_extension_v1/reference_L2_dt2_v1/V_history.csv": "478d873cab2cbf37c59842165f4aaab78edc33f5675081f6a5e4f3c712a54f88",
+    "reviewer_revision_2026/step3_mechanisms/runs/adi_kinetic_extension_v1/controls_L2_dt2_recovery01_v1/E1_snapshots.npz": "e93b0348c79395eb163b58e00e2c4607a7e6452b0d7c6db120f483c8d46354f3",
+    "reviewer_revision_2026/step3_mechanisms/runs/adi_kinetic_extension_v1/controls_L2_dt2_recovery01_v1/E1_history.csv": "9fa3057a063d669b973751169ddd83aa48a691e893edddffa2ad358aca8a919b",
+    "reviewer_revision_2026/step3_mechanisms/runs/adi_kinetic_extension_v1/controls_L2_dt2_recovery01_v1/E2_snapshots.npz": "6c0076812e80a4182bff8cc60085d31f046d5d6891fa8c89559a4a20f5167baf",
+    "reviewer_revision_2026/step3_mechanisms/runs/adi_kinetic_extension_v1/controls_L2_dt2_recovery01_v1/E2_history.csv": "094dcd448dfe45dde37696abad468d646914222fb569a7d322aba5f3d60c5597"
+  },
+  "array_archive": "restored_fields_profiles_histories.npz",
+  "archive_sha256": "07265b0d543572f8556a3a2d23e0cceb9883088dc452f74976dc7f5c3b1ac1ad",
+  "array_count": 80,
+  "all_saved_array_readbacks_bitwise_equal": true,
+  "no_new_simulations": true,
+  "data_not_clipped": true,
+  "plotted_fields_are_exact_native_slices": true,
+  "physical_profile_cuts": "Linear interpolation between interior nodes at the declared coordinates; no retained-phase boundary values inferred.",
+  "statistics": {
+    "B/7200/c": {
+      "minimum_raw": 0.0,
+      "maximum_raw": 0.009946754880428673,
+      "plotted_window_maximum": 0.009946754880428673,
+      "shape": [
+        1011,
+        487
+      ]
+    },
+    "B/7200/ca": {
+      "minimum_raw": 0.0,
+      "maximum_raw": 0.0015287707679961075,
+      "plotted_window_maximum": 0.0015287707679961075,
+      "shape": [
+        1011,
+        487
+      ]
+    },
+    "B/7200/cp": {
+      "minimum_raw": 0.0,
+      "maximum_raw": 0.004611617556199011,
+      "plotted_window_maximum": 0.004611617556199011,
+      "shape": [
+        1011,
+        487
+      ]
+    },
+    "B/54000/c": {
+      "minimum_raw": 8.127094371910303e-147,
+      "maximum_raw": 0.009948347102071863,
+      "plotted_window_maximum": 0.009948347102071863,
+      "shape": [
+        1011,
+        487
+      ]
+    },
+    "B/54000/ca": {
+      "minimum_raw": 6.200765735048618e-149,
+      "maximum_raw": 0.004,
+      "plotted_window_maximum": 0.004,
+      "shape": [
+        1011,
+        487
+      ]
+    },
+    "B/54000/cp": {
+      "minimum_raw": 1.5521660657384473e-148,
+      "maximum_raw": 0.008,
+      "plotted_window_maximum": 0.008,
+      "shape": [
+        1011,
+        487
+      ]
+    },
+    "V/7200/c": {
+      "minimum_raw": 0.0,
+      "maximum_raw": 0.00990744061111848,
+      "plotted_window_maximum": 0.00990744061111848,
+      "shape": [
+        1011,
+        487
+      ]
+    },
+    "V/7200/ca": {
+      "minimum_raw": 0.0,
+      "maximum_raw": 0.0015224962985781962,
+      "plotted_window_maximum": 0.0015224962985781962,
+      "shape": [
+        1011,
+        487
+      ]
+    },
+    "V/7200/cp": {
+      "minimum_raw": 0.0,
+      "maximum_raw": 0.004598182850984827,
+      "plotted_window_maximum": 0.004598182850984827,
+      "shape": [
+        1011,
+        487
+      ]
+    },
+    "V/54000/c": {
+      "minimum_raw": 6.084824819044309e-265,
+      "maximum_raw": 0.009914475429663148,
+      "plotted_window_maximum": 0.009914475429663148,
+      "shape": [
+        1011,
+        487
+      ]
+    },
+    "V/54000/ca": {
+      "minimum_raw": 3.4315084871607534e-267,
+      "maximum_raw": 0.004,
+      "plotted_window_maximum": 0.004,
+      "shape": [
+        1011,
+        487
+      ]
+    },
+    "V/54000/cp": {
+      "minimum_raw": 8.586890289318401e-267,
+      "maximum_raw": 0.008,
+      "plotted_window_maximum": 0.008,
+      "shape": [
+        1011,
+        487
+      ]
+    },
+    "E1/7200/c": {
+      "minimum_raw": 0.0,
+      "maximum_raw": 0.009938888631024243,
+      "plotted_window_maximum": 0.009938888631024243,
+      "shape": [
+        1011,
+        487
+      ]
+    },
+    "E1/7200/ca": {
+      "minimum_raw": 0.0,
+      "maximum_raw": 0.001347728005028587,
+      "plotted_window_maximum": 0.001347728005028587,
+      "shape": [
+        1011,
+        487
+      ]
+    },
+    "E1/7200/cp": {
+      "minimum_raw": 0.0,
+      "maximum_raw": 0.004163812222149376,
+      "plotted_window_maximum": 0.004163812222149376,
+      "shape": [
+        1011,
+        487
+      ]
+    },
+    "E1/54000/c": {
+      "minimum_raw": 1.5348198416410324e-147,
+      "maximum_raw": 0.009948297164168032,
+      "plotted_window_maximum": 0.009948297164168032,
+      "shape": [
+        1011,
+        487
+      ]
+    },
+    "E1/54000/ca": {
+      "minimum_raw": 1.1641619112613624e-149,
+      "maximum_raw": 0.004,
+      "plotted_window_maximum": 0.004,
+      "shape": [
+        1011,
+        487
+      ]
+    },
+    "E1/54000/cp": {
+      "minimum_raw": 2.9140906707475397e-149,
+      "maximum_raw": 0.008,
+      "plotted_window_maximum": 0.008,
+      "shape": [
+        1011,
+        487
+      ]
+    },
+    "E2/7200/c": {
+      "minimum_raw": 0.0,
+      "maximum_raw": 0.009673769766809342,
+      "plotted_window_maximum": 0.009673769766809342,
+      "shape": [
+        1011,
+        487
+      ]
+    },
+    "E2/7200/ca": {
+      "minimum_raw": 0.0,
+      "maximum_raw": 0.0011608289016904983,
+      "plotted_window_maximum": 0.0011608289016904983,
+      "shape": [
+        1011,
+        487
+      ]
+    },
+    "E2/7200/cp": {
+      "minimum_raw": 0.0,
+      "maximum_raw": 0.0036700776610565596,
+      "plotted_window_maximum": 0.0036700776610565596,
+      "shape": [
+        1011,
+        487
+      ]
+    },
+    "E2/54000/c": {
+      "minimum_raw": 8.493598955233006e-148,
+      "maximum_raw": 0.009948248485049757,
+      "plotted_window_maximum": 0.009948248485049757,
+      "shape": [
+        1011,
+        487
+      ]
+    },
+    "E2/54000/ca": {
+      "minimum_raw": 6.438377607565026e-150,
+      "maximum_raw": 0.004,
+      "plotted_window_maximum": 0.004,
+      "shape": [
+        1011,
+        487
+      ]
+    },
+    "E2/54000/cp": {
+      "minimum_raw": 1.6116316346566822e-149,
+      "maximum_raw": 0.008,
+      "plotted_window_maximum": 0.008,
+      "shape": [
+        1011,
+        487
+      ]
+    }
+  },
+  "point_values": [
+    {
+      "case": "B",
+      "time_h": 2.0,
+      "c_raw": 0.007015513600269789,
+      "ca_raw": 0.0010771899663063393,
+      "cp_raw": 0.0035061664309732053,
+      "c_over_c0": 0.7015513600269788,
+      "ca_over_ca0": 0.26929749157658484,
+      "cp_over_cp0": 0.4382708038716506
+    },
+    {
+      "case": "B",
+      "time_h": 15.0,
+      "c_raw": 0.007139557019984675,
+      "ca_raw": 0.0033148093497475705,
+      "cp_raw": 0.008,
+      "c_over_c0": 0.7139557019984675,
+      "ca_over_ca0": 0.8287023374368926,
+      "cp_over_cp0": 1.0
+    },
+    {
+      "case": "V",
+      "time_h": 2.0,
+      "c_raw": 0.0060208667732667585,
+      "ca_raw": 0.000909974149520055,
+      "cp_raw": 0.002980449063733272,
+      "c_over_c0": 0.6020866773266759,
+      "ca_over_ca0": 0.22749353738001374,
+      "cp_over_cp0": 0.372556132966659
+    },
+    {
+      "case": "V",
+      "time_h": 15.0,
+      "c_raw": 0.006370917903058774,
+      "ca_raw": 0.002922342093329688,
+      "cp_raw": 0.008,
+      "c_over_c0": 0.6370917903058774,
+      "ca_over_ca0": 0.7305855233324219,
+      "cp_over_cp0": 1.0
+    },
+    {
+      "case": "E1",
+      "time_h": 2.0,
+      "c_raw": 0.006989150640425742,
+      "ca_raw": 0.0009405564695336041,
+      "cp_raw": 0.0030411909093655378,
+      "c_over_c0": 0.6989150640425742,
+      "ca_over_ca0": 0.23513911738340101,
+      "cp_over_cp0": 0.3801488636706922
+    },
+    {
+      "case": "E1",
+      "time_h": 15.0,
+      "c_raw": 0.007136788733404271,
+      "ca_raw": 0.0032992633510920176,
+      "cp_raw": 0.008,
+      "c_over_c0": 0.7136788733404271,
+      "ca_over_ca0": 0.8248158377730044,
+      "cp_over_cp0": 1.0
+    },
+    {
+      "case": "E2",
+      "time_h": 2.0,
+      "c_raw": 0.006766213858976381,
+      "ca_raw": 0.0008065944317353768,
+      "cp_raw": 0.0025688236751244277,
+      "c_over_c0": 0.6766213858976381,
+      "ca_over_ca0": 0.2016486079338442,
+      "cp_over_cp0": 0.32110295939055344
+    },
+    {
+      "case": "E2",
+      "time_h": 15.0,
+      "c_raw": 0.007134110123030063,
+      "ca_raw": 0.003282881866578697,
+      "cp_raw": 0.008,
+      "c_over_c0": 0.7134110123030063,
+      "ca_over_ca0": 0.8207204666446742,
+      "cp_over_cp0": 1.0
+    }
+  ]
+}

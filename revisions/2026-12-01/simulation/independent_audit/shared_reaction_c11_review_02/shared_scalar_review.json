@@ -1,0 +1,264 @@
+{
+  "shared_scalar_source_review_passed": true,
+  "source_sha256": "c11a2734a7391b3032742d3e0b6e487c51eecbe40e6683e885042a85ceaa2718",
+  "independent_scalar_context_checks": [
+    {
+      "mode": "fresh_default",
+      "phase_count": 13491,
+      "all_phase_outputs_bitwise": true,
+      "all_callback_completions_observed": true,
+      "raw_bits": [
+        9223372036854775809,
+        9227875636482146303,
+        9227875636482146304,
+        9223372036854775808,
+        0,
+        1,
+        4503599627370495,
+        4503599627370496,
+        9218868437227405312,
+        18442240474082181120,
+        9221120237041090561,
+        18444492273895866369
+      ],
+      "classifications": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "status_by_c_a_b_delta": [
+        [
+          2,
+          2,
+          2,
+          3
+        ],
+        [
+          2,
+          2,
+          2,
+          3
+        ],
+        [
+          2,
+          2,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          2,
+          2,
+          3
+        ],
+        [
+          2,
+          2,
+          2,
+          3
+        ],
+        [
+          2,
+          2,
+          2,
+          3
+        ],
+        [
+          2,
+          2,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "mode": "original_FTZ_DAZ",
+      "phase_count": 13491,
+      "all_phase_outputs_bitwise": true,
+      "all_callback_completions_observed": true,
+      "raw_bits": [
+        9223372036854775809,
+        9227875636482146303,
+        9227875636482146304,
+        9223372036854775808,
+        0,
+        1,
+        4503599627370495,
+        4503599627370496,
+        9218868437227405312,
+        18442240474082181120,
+        9221120237041090561,
+        18444492273895866369
+      ],
+      "classifications": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "status_by_c_a_b_delta": [
+        [
+          2,
+          2,
+          2,
+          3
+        ],
+        [
+          2,
+          2,
+          2,
+          3
+        ],
+        [
+          2,
+          2,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          2,
+          2,
+          3
+        ],
+        [
+          2,
+          2,
+          2,
+          3
+        ],
+        [
+          2,
+          2,
+          2,
+          3
+        ],
+        [
+          2,
+          2,
+          2,
+          3
+        ]
+      ],
+      "main_fp": {
+        "enabled": true,
+        "normal_min": 2.2250738585072014e-308,
+        "control_word": 17301535,
+        "scope": "current simulation thread only"
+      },
+      "worker_fp": {
+        "enabled": true,
+        "workers": 4,
+        "saved_control_words": [
+          524319,
+          524319,
+          524319,
+          524319
+        ],
+        "normal_min": 2.2250738585072014e-308,
+        "scope": "simulation worker threads; restored on exit"
+      }
+    }
+  ],
+  "native_integer_barrier_review_passed": true,
+  "status_no_raise_review_passed": true,
+  "sealed_files": {
+    "solver_BE_Lie_prototype_v1/reaction_stable.py": "c11a2734a7391b3032742d3e0b6e487c51eecbe40e6683e885042a85ceaa2718",
+    "verification/BE_Lie_prototype_v1/scalar_small_06/scalar_input_fixtures.npz": "b2e636f9ba7341177bdf855bab73d2ab094ef45bb92561821d0428de54a77448",
+    "verification/BE_Lie_prototype_v1/scalar_small_06/scalar_receipt.json": "dad3f1f29340c8ac1beb07af65857982870742a2100c52323398a10d2e1e41a4",
+    "solver_BE_Lie_prototype_v1/test_reaction_small.py": "ba493cd0c9a38d96269d21143999827965f8c16dc44d81db8165b7e515a3e06a",
+    "verification/BE_Lie_prototype_v1/sign_lowering_01/probe.ll": "def6a4f2646cb9a5970e9ca0c7cd376768f81c2c9270f873098cfb3ac7f63ec8",
+    "verification/BE_Lie_prototype_v1/sign_lowering_01/probe.asm": "a00ca9c4d542b609fa085a456dd19a828a5eaec46a0190050a4db36b3267bec2",
+    "verification/BE_Lie_prototype_v1/sign_lowering_01/sign_lowering_receipt.json": "00809bed2c59a4f0b7949482e384ad68e20aba344ced2ca56432ebbf1e300fcf",
+    "verification/BE_Lie_prototype_v1/capture_scalar_sign_lowering.py": "e477a92991c736ea6ecf1a8c0bb3a922ded1dece52c63b3dd7c04f78809d61dc",
+    "independent_audit/transport_prototype_source_smalltest_protocol_v1.json": "572dcd0707d63deca595aa1b98e78be0a9698ef37da6f9259a544c031e4a39e8",
+    "independent_audit/transport_prototype_methods_artifact_clock_addendum_01.json": "807061d1f29b8902d17dec1044d86952c406fd6a44d32d070573a7c948c26a3c",
+    "solver_frozen_v1/reaction_controls.py": "cd8ac85ca462e8992d05a5e894e2785adef56029c7d1e0dd18b0fe61d46a2354",
+    "solver_frozen_v1/base/reaction_kernels.py": "edb9da1c08dd6994911b240934acf069e0e28eb321c93829db23d913e3c8eb75",
+    "solver_frozen_v1/base/legacy/floating_point.py": "f16be2390a501bf4a093bb599bff4329fccdd9d0f3efb8dae4d684e8459d1987",
+    "solver_frozen_v1/base/legacy/worker_floating_point.py": "8b04c01816673fd9fa53745d41a73df57baedb26dafceeeb3a67d92b0a498b03",
+    "independent_audit/review_shared_reaction_c11_v1.py": "ad57333d0d588d1b4d9da87298645727fe1b0da970da7138197f0bef9a14a7e2"
+  },
+  "scope": "Shared scalar source and bounded scalar tests only on pinned Windows x86_64 NumPy/Numba/LLVM runtime. No PDE/operator acceptance, full campaign, or manuscript outcome.",
+  "stable_transfer_review": "Active segment integrals, threshold/capacity holding, passive ordinary/lower/upper/throttle branches, and grouped e_r match the pinned mathematical definitions. Phase arithmetic agrees on finite bounded fixtures; finite transfer roundoff is exposed rather than clipped.",
+  "negative_bit_safety_limit": "Opaque integer bitcast barrier prevents the observed fcmp optimization and detects stored negative subnormal inputs in both tested contexts. Operator array guards must inspect raw inputs before any arithmetic can flush them; scalar cannot recover values already lost upstream.",
+  "copy_permission": "ADI may byte-copy this exact reviewed scalar SHA into its isolated prototype. This is not execution authorization for a multi-step PDE or full campaign.",
+  "new_method_PDE_execution_authorized": false
+}

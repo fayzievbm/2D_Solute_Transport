@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Please cite this versioned source and data release using its tag and exact commit."
+title: "Modeling Contaminant Migration and Retention under Transient Flow in Porous Media: Numerical Source and Data"
+type: software
+version: "v2026.12.01"
+date-released: "2026-12-01"
+url: "https://github.com/fayzievbm/2D_Solute_Transport/releases/tag/v2026.12.01"
+repository-code: "https://github.com/fayzievbm/2D_Solute_Transport"
+authors:
+  - family-names: Sagdullaev
+    given-names: Otabek
+  - family-names: Ernazarov
+    given-names: Mirzokhid
+  - family-names: Nazarov
+    given-names: Umarali
+  - family-names: Nasimov
+    given-names: Dilmurod
+  - family-names: Babaeva
+    given-names: Nazira
+  - family-names: Umarov
+    given-names: Nurbek
+  - family-names: Norqobilov
+    given-names: Sobir
+  - family-names: Umirov
+    given-names: Islombek
+  - family-names: Fayziev
+    given-names: Bekzodjon

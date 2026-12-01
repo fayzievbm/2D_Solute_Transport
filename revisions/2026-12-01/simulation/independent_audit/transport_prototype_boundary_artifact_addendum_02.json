@@ -1,0 +1,23 @@
+{
+  "revision": 2,
+  "parent_addendum_relative_to_stage": "independent_audit/transport_prototype_methods_artifact_clock_addendum_01.json",
+  "parent_addendum_sha256": "807061d1f29b8902d17dec1044d86952c406fd6a44d32d070573a7c948c26a3c",
+  "scope": "Predeclared before ADI operator one-step or new-method PDE outcomes. Source and bounded preflight tests only remain authorized; no multi-step PDE, campaign or method selection is authorized.",
+  "reason": "A raw negative boundary-interior concentration can create a tiny positive inward boundary flux even with a clean prescribed exterior concentration. This numerical negative-part contribution must remain distinguishable from physical loading and washout.",
+  "boundary_flux_negative_part_artifact": {
+    "raw_state_policy": "Do not modify raw aqueous states, actual boundary fluxes, signed input, gross positive input, source targets or physical mass residuals.",
+    "negative_part": "c_minus=max(-rawc,0) for diagnostic evaluation only, preserving raw bit counts and normal/subnormal distinctions.",
+    "X_stage_state": "ADI first implicit X-stage output cX, whose inlet/outlet face fluxes are used for both actual half-clock X amounts; h=2*delta.",
+    "beta_in": "min(wx_in,0)-theta*Dx_in/hx_in*inlet_fraction <= 0",
+    "alpha_out": "max(wx_out,0)+theta*Dx_out/hx_out >= 0",
+    "actual_step_amount": "h*sum_j(vy_j*((-beta_in_j)*cX_minus_first_j + alpha_out_j*cX_minus_last_j))",
+    "equivalent_check": "Compute the change in gross positive inward boundary input when ONLY the boundary-interior raw negative parts are replaced by zero for diagnostic flux evaluation. Prescribed nonnegative exterior values are held fixed. The actual raw flux and physical ledger remain unchanged.",
+    "accumulation": "Accumulate the nonnegative amount with reviewed scaled/unflushed arithmetic or rigorous outward upper bounds. Store raw boundary negative counts/minimum bits. FTZ-produced floating zero alone is not proof of zero artifact.",
+    "normalization": "Divide cumulative amount by S=M0_total_physical_phase_plus_aqueous+final_actual_gross_positive_input. If S=0, numerator must be exactly zero; no epsilon denominator.",
+    "gate": "Add cumulative_boundary_negative_part_input/S to the same predeclared cap1e-11 and significance floor4096*epsilon64=9.094947017729282e-13. Every pair follows the unchanged refinement rule: both below floor require reporting without artificial monotonicity; otherwise finer must decrease.",
+    "interpretation": "Diagnostic numerical input contribution only; never relabel it as a physical source, subtract it to pass physical mass, rescale source histories, or retune kinetics. A tiny artifact gate does not prove global solution accuracy."
+  },
+  "existing_raw_mass_spatial_temporal_and_artifact_criteria_unchanged": true,
+  "new_method_PDE_execution_authorized": false,
+  "publication_outputs_authorized": false
+}

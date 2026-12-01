@@ -1,0 +1,62 @@
+{
+  "status": "finalized_before_process_creation",
+  "role": "bounded_one_step_preflight",
+  "source_manifest_sha256": "6880a098c6e170fb861f7f70cc4d57087b75a10cb4746d4b5db66be564d8a022",
+  "preparation_authorization_sha256": "f8d474a54c875700b1e89bf2c8f75ae0d056fc5f3ef3aa16dc1512923697a007",
+  "fixture_ids": [
+    "eq_baseline",
+    "eq_A0",
+    "eq_kd",
+    "eq_washout",
+    "eq_match0",
+    "eq_match_c0",
+    "eq_match_high",
+    "eq_wide",
+    "eq_tiny_normal",
+    "eq_tiny_subnormal",
+    "eq_signed_zero",
+    "fault_status",
+    "fault_throw",
+    "txn_success",
+    "txn_post_failure",
+    "txn_assumption_failure",
+    "reject_alias",
+    "reject_shape",
+    "reject_subnormal_BC",
+    "gate_reuse",
+    "gate_no_Model"
+  ],
+  "executable": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+  "argv": [
+    "C:\\Users\\Lenovo\\Documents\\ChatGPT\\Otabek MDPI 2026\\reviewer_revision_2026\\step3_mechanisms\\solver_adi_kinetic_extension_v1\\preflight.py",
+    "--output",
+    "C:\\Users\\Lenovo\\Documents\\ChatGPT\\Otabek MDPI 2026\\reviewer_revision_2026\\step3_mechanisms\\verification\\production_source_preparation\\results\\preflight_v1_02",
+    "--launch",
+    "C:\\Users\\Lenovo\\Documents\\ChatGPT\\Otabek MDPI 2026\\reviewer_revision_2026\\step3_mechanisms\\verification\\production_source_preparation\\launch_records\\preflight_v1_02\\immutable_launch.json"
+  ],
+  "child_command": [
+    "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+    "-m",
+    "solver_adi_kinetic_extension_v1.preflight",
+    "--output",
+    "C:\\Users\\Lenovo\\Documents\\ChatGPT\\Otabek MDPI 2026\\reviewer_revision_2026\\step3_mechanisms\\verification\\production_source_preparation\\results\\preflight_v1_02",
+    "--launch",
+    "C:\\Users\\Lenovo\\Documents\\ChatGPT\\Otabek MDPI 2026\\reviewer_revision_2026\\step3_mechanisms\\verification\\production_source_preparation\\launch_records\\preflight_v1_02\\immutable_launch.json"
+  ],
+  "cwd": "C:\\Users\\Lenovo\\Documents\\ChatGPT\\Otabek MDPI 2026\\reviewer_revision_2026\\step3_mechanisms",
+  "numba_threads": 4,
+  "blas_threads": 2,
+  "available_ram_before_bytes": 6814728192,
+  "coordinator_resource_authority": "Root and auditor reserved one external4Numba group during two serial4worker benchmark groups; max3groups/20workers",
+  "declared_groups_after_launch_max": 3,
+  "declared_numba_workers_after_launch_max": 12,
+  "environment": {
+    "NUMBA_NUM_THREADS": "4",
+    "OPENBLAS_NUM_THREADS": "2",
+    "OMP_NUM_THREADS": "4",
+    "NUMBA_CACHE_DIR": "C:\\Users\\Lenovo\\Documents\\ChatGPT\\Otabek MDPI 2026\\.pac2"
+  },
+  "launcher_sha256": "92e18c4493513e3279cb844455ea9710c460f4e8ee1805f50f5f1432928ae463",
+  "Model_Pressure_large_grid_trajectory_authorized": false,
+  "automatic_retry": false
+}

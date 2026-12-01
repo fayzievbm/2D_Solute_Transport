@@ -1,0 +1,9 @@
+{
+  "authorized_by": "Root batched successor source-fix task following independent review bd8e675c; scope inherited from written authorization f8d474a5",
+  "new_source_directory": "solver_adi_kinetic_extension_v2",
+  "scientific_method_id": "adi_kinetic_extension_v1",
+  "source_version": 2,
+  "scope": "K1/K2/A1-A4 source fixes and frozen <=32x24 one-step/API/failure tests only",
+  "actual_Model_Pressure_large_grid_or_trajectory_authorized": false,
+  "physical_equations_parameters_clock_tolerances_changed": false
+}

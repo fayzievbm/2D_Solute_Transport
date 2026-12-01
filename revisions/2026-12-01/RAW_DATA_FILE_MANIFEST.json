@@ -1,0 +1,547 @@
+{
+  "reference_L1_dt2_v1/B_history.csv": {
+    "sha256": "75b932088092f275374ed10bffa720d701aca3e74fc89da0e7ea7b25281c4ba6",
+    "bytes": 7072065,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/reference_L1_dt2_v1/B_history.csv"
+  },
+  "reference_L1_dt2_v1/B_snapshots.npz": {
+    "sha256": "02d1345de08a3aaf37e38f073b75af751c7815c8912c7522a9d2828f312279a5",
+    "bytes": 14470509,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/reference_L1_dt2_v1/B_snapshots.npz"
+  },
+  "reference_L1_dt2_v1/flow_snapshots.npz": {
+    "sha256": "499e30ff0234d27fa490b9f4693e8cd5d12cebff4502f51e5478c74fa6ce6ec2",
+    "bytes": 15058348,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/reference_L1_dt2_v1/flow_snapshots.npz"
+  },
+  "reference_L1_dt2_v1/forcing.npz": {
+    "sha256": "6d0cd684b9d75685540d8a30c22f7eef9ea9b9db02deba5c7a87317921e29e86",
+    "bytes": 703499,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/reference_L1_dt2_v1/forcing.npz"
+  },
+  "reference_L1_dt2_v1/I_history.csv": {
+    "sha256": "9f1e61ee58076f626db89db3e14e3c1ce1ceabca2114ae89a531f0cb51506c9a",
+    "bytes": 7071282,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/reference_L1_dt2_v1/I_history.csv"
+  },
+  "reference_L1_dt2_v1/I_snapshots.npz": {
+    "sha256": "829dda708874ef565b2cc1678aff8f6c310ff6b7fca23bb1fe51184d599b4868",
+    "bytes": 11679469,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/reference_L1_dt2_v1/I_snapshots.npz"
+  },
+  "reference_L1_dt2_v1/summary.json": {
+    "sha256": "30be798dd7375d6c223607d569d7e4886b809146dbe4893a62917735272b9edd",
+    "bytes": 42634,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/reference_L1_dt2_v1/summary.json"
+  },
+  "reference_L1_dt2_v1/transport_clock.npz": {
+    "sha256": "5abdfceaeeb6881d776457478870305cadb5d146a38435b9d049edbb9c20e083",
+    "bytes": 259381,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/reference_L1_dt2_v1/transport_clock.npz"
+  },
+  "reference_L1_dt2_v1/V_history.csv": {
+    "sha256": "81ad2a2dfc0ecd2b8ae88df1a1afe83dd918cda5f6cec30293f311d3b9eb9ae7",
+    "bytes": 7069800,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/reference_L1_dt2_v1/V_history.csv"
+  },
+  "reference_L1_dt2_v1/V_snapshots.npz": {
+    "sha256": "c170ba46381101f35cb3dacf57b8c30d87879f507fe580a07ee622d270098040",
+    "bytes": 15234345,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/reference_L1_dt2_v1/V_snapshots.npz"
+  },
+  "reference_L2_dt2_v1/B_history.csv": {
+    "sha256": "2d8dffa87fbca35c9057d2b9ca10d84a52fedc071b75a48b346ea045654b8148",
+    "bytes": 7069895,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/reference_L2_dt2_v1/B_history.csv"
+  },
+  "reference_L2_dt2_v1/B_snapshots.npz": {
+    "sha256": "d7a87cf6ad303bef7333bbf0fb9588629484114b65be7554ab3c00db27eb0df3",
+    "bytes": 59478965,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/reference_L2_dt2_v1/B_snapshots.npz"
+  },
+  "reference_L2_dt2_v1/flow_snapshots.npz": {
+    "sha256": "b4ab22974915bc3aa15b1797dabb9572509596490c53bb50111d2d85c60e353a",
+    "bytes": 61879723,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/reference_L2_dt2_v1/flow_snapshots.npz"
+  },
+  "reference_L2_dt2_v1/forcing.npz": {
+    "sha256": "f0c25c2331608fd17d08733767d14cec232f61523695aa333ceabf9e0183eaab",
+    "bytes": 703550,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/reference_L2_dt2_v1/forcing.npz"
+  },
+  "reference_L2_dt2_v1/I_history.csv": {
+    "sha256": "890078165c2def2cd37c6c3de391b8387809c72e65a7810e136f72baefbd6fe5",
+    "bytes": 7059484,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/reference_L2_dt2_v1/I_history.csv"
+  },
+  "reference_L2_dt2_v1/I_snapshots.npz": {
+    "sha256": "33d4ce0c432fb58dc16580109ecce9eda4021153f5e649115ec3d75e916ff968",
+    "bytes": 49210912,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/reference_L2_dt2_v1/I_snapshots.npz"
+  },
+  "reference_L2_dt2_v1/summary.json": {
+    "sha256": "d24748ad5fb8b4cf07a36b3c4a0e2cb302bafe77c0cd61d4781ae2e0c48994fb",
+    "bytes": 42764,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/reference_L2_dt2_v1/summary.json"
+  },
+  "reference_L2_dt2_v1/transport_clock.npz": {
+    "sha256": "5abdfceaeeb6881d776457478870305cadb5d146a38435b9d049edbb9c20e083",
+    "bytes": 259381,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/reference_L2_dt2_v1/transport_clock.npz"
+  },
+  "reference_L2_dt2_v1/V_history.csv": {
+    "sha256": "478d873cab2cbf37c59842165f4aaab78edc33f5675081f6a5e4f3c712a54f88",
+    "bytes": 7062576,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/reference_L2_dt2_v1/V_history.csv"
+  },
+  "reference_L2_dt2_v1/V_snapshots.npz": {
+    "sha256": "f41da3e99d9f39b4f45f10d7ff5969fbcaf75df5e951e99e61eabd1b7d10281c",
+    "bytes": 58887910,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/reference_L2_dt2_v1/V_snapshots.npz"
+  },
+  "reference_L2_dt4_v1/B_history.csv": {
+    "sha256": "9edfd3005281f3dd082d6196c3dbc649b167995487fb81db235bbe6ff7eec37a",
+    "bytes": 6738444,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/reference_L2_dt4_v1/B_history.csv"
+  },
+  "reference_L2_dt4_v1/B_snapshots.npz": {
+    "sha256": "845372186f4d6ac657721581cc5eb30a0ea5a7632c23a194b650c3c028d16177",
+    "bytes": 59539375,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/reference_L2_dt4_v1/B_snapshots.npz"
+  },
+  "reference_L2_dt4_v1/flow_snapshots.npz": {
+    "sha256": "b4ab22974915bc3aa15b1797dabb9572509596490c53bb50111d2d85c60e353a",
+    "bytes": 61879723,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/reference_L2_dt4_v1/flow_snapshots.npz"
+  },
+  "reference_L2_dt4_v1/forcing.npz": {
+    "sha256": "0c9ee7ea011f86ba0bbff1986f0b1d9b1c11a967725663da1e59eeed780bc8bd",
+    "bytes": 358519,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/reference_L2_dt4_v1/forcing.npz"
+  },
+  "reference_L2_dt4_v1/I_history.csv": {
+    "sha256": "8924566ad6eb44034a9e436e7b626629d11d01d0c409e5c1cd6e4f3591d15fb7",
+    "bytes": 6735884,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/reference_L2_dt4_v1/I_history.csv"
+  },
+  "reference_L2_dt4_v1/I_snapshots.npz": {
+    "sha256": "59b516899a25f1f7adb131c2ab232db201625161522c60e51df8ec51043411b5",
+    "bytes": 49248951,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/reference_L2_dt4_v1/I_snapshots.npz"
+  },
+  "reference_L2_dt4_v1/summary.json": {
+    "sha256": "dfb77c624505222b786b8a0469653e43f728976be4ac6572b476eaf65f6f2f0a",
+    "bytes": 44023,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/reference_L2_dt4_v1/summary.json"
+  },
+  "reference_L2_dt4_v1/transport_clock.npz": {
+    "sha256": "d874ecd2a494ea66ac168f2d6add9d6e7f27386524efba82e26c23757b940067",
+    "bytes": 136145,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/reference_L2_dt4_v1/transport_clock.npz"
+  },
+  "reference_L2_dt4_v1/V_history.csv": {
+    "sha256": "3311d4a2da73c3eb9b1b02f4b3675ca9c79acc1fa15d8332f614ac9ac114e56b",
+    "bytes": 6731869,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/reference_L2_dt4_v1/V_history.csv"
+  },
+  "reference_L2_dt4_v1/V_snapshots.npz": {
+    "sha256": "8434f1a7ea9eeff7e2e5c35a993047a68a9cdef8a9457031aa1ff946130bd164",
+    "bytes": 58945306,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/reference_L2_dt4_v1/V_snapshots.npz"
+  },
+  "controls_L1_dt2_v1/A0_history.csv": {
+    "sha256": "5ca12a1ef681728d765d48d90fadf728bb58b4eec56a4f3c805e7a1c02eaf41e",
+    "bytes": 7072070,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L1_dt2_v1/A0_history.csv"
+  },
+  "controls_L1_dt2_v1/A0_snapshots.npz": {
+    "sha256": "625065b7e1031078aa545e6ec7aacbeeb8b11b55ac047d3d24a6a3d2fd9880c5",
+    "bytes": 14422080,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L1_dt2_v1/A0_snapshots.npz"
+  },
+  "controls_L1_dt2_v1/E1_history.csv": {
+    "sha256": "2ed69ac3862b6b30b95e82182be12814066e55cc8ad13cdee9f40c51e236c1d9",
+    "bytes": 7072171,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L1_dt2_v1/E1_history.csv"
+  },
+  "controls_L1_dt2_v1/E1_snapshots.npz": {
+    "sha256": "42ba0c6e1c0bf975442662f6f4a89815c50e0b0c9402e0f9c1f45ca876ae82de",
+    "bytes": 14484899,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L1_dt2_v1/E1_snapshots.npz"
+  },
+  "controls_L1_dt2_v1/E2_history.csv": {
+    "sha256": "885bef87b9b24f74077988c0eb2bfce5a94bd9801646ca57ed66725c7c2576f1",
+    "bytes": 7072156,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L1_dt2_v1/E2_history.csv"
+  },
+  "controls_L1_dt2_v1/E2_snapshots.npz": {
+    "sha256": "ed97a5ac4a0e4e7fac717cb03fdb11a05a3e4065ac58923e407977e7d1f29655",
+    "bytes": 14497484,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L1_dt2_v1/E2_snapshots.npz"
+  },
+  "controls_L1_dt2_v1/F1_history.csv": {
+    "sha256": "c2dcab742ab18eba61f7a289ad140c1f09c830ba11eda554217c77bd3610d127",
+    "bytes": 7235066,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L1_dt2_v1/F1_history.csv"
+  },
+  "controls_L1_dt2_v1/F1_snapshots.npz": {
+    "sha256": "afab6d3b3eeb2813cb5f5dbfbab22595aedd6e4e1da344bb27dfa0c784856245",
+    "bytes": 14487699,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L1_dt2_v1/F1_snapshots.npz"
+  },
+  "controls_L1_dt2_v1/F2_history.csv": {
+    "sha256": "34c5d6956474093cb6950a96de0ed5fef89940b8dd599b25c0f6ce4bd370121b",
+    "bytes": 7235049,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L1_dt2_v1/F2_history.csv"
+  },
+  "controls_L1_dt2_v1/F2_snapshots.npz": {
+    "sha256": "84bf6e7171da12c5ca6b40ef2a379ad5dc14cb53f14ca47d7c1408f6e058cc84",
+    "bytes": 14494750,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L1_dt2_v1/F2_snapshots.npz"
+  },
+  "controls_L1_dt2_v1/flow_snapshots.npz": {
+    "sha256": "499e30ff0234d27fa490b9f4693e8cd5d12cebff4502f51e5478c74fa6ce6ec2",
+    "bytes": 15058348,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L1_dt2_v1/flow_snapshots.npz"
+  },
+  "controls_L1_dt2_v1/P_history.csv": {
+    "sha256": "51b7582532864d929129bda08a93a44727a9de7cd18f4b9337a1e0763c13b48b",
+    "bytes": 7072158,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L1_dt2_v1/P_history.csv"
+  },
+  "controls_L1_dt2_v1/P_snapshots.npz": {
+    "sha256": "4e209d766c8ee00f6a238fc9b45ef598cf81dcc45f1d04e70cfde9bd5c78cb10",
+    "bytes": 14493575,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L1_dt2_v1/P_snapshots.npz"
+  },
+  "controls_L1_dt2_v1/SM_history.csv": {
+    "sha256": "bf6887502a6a3d1250a0d926ebe62b4ac856529513d806428a84957f80807fb1",
+    "bytes": 7237412,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L1_dt2_v1/SM_history.csv"
+  },
+  "controls_L1_dt2_v1/SM_snapshots.npz": {
+    "sha256": "954c6229cab44e7001288c90a93d5620c329829a79090c9b0ed06c1e5486d79d",
+    "bytes": 14958989,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L1_dt2_v1/SM_snapshots.npz"
+  },
+  "controls_L1_dt2_v1/steady_fields.npz": {
+    "sha256": "6339836d3b8685161e4fb8c4d789fc6e75ccd1d57c2c87f401b972a18765b8ae",
+    "bytes": 1916609,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L1_dt2_v1/steady_fields.npz"
+  },
+  "controls_L1_dt2_v1/S_history.csv": {
+    "sha256": "21096d4a9e9bb22a8f8a8107b8b8be2d26bd0d632c933991a5f368faaad15553",
+    "bytes": 7071317,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L1_dt2_v1/S_history.csv"
+  },
+  "controls_L1_dt2_v1/S_snapshots.npz": {
+    "sha256": "c4246a7ae867caa9b3dce7a4edf88aee20c88d0cf687397dc7278c60a20c68d8",
+    "bytes": 14968488,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L1_dt2_v1/S_snapshots.npz"
+  },
+  "controls_L1_dt2_v1/transport_clock.npz": {
+    "sha256": "5abdfceaeeb6881d776457478870305cadb5d146a38435b9d049edbb9c20e083",
+    "bytes": 259381,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L1_dt2_v1/transport_clock.npz"
+  },
+  "controls_L1_dt2_v1/UP_history.csv": {
+    "sha256": "b86c3afc2c3c188e441a46f37b33797d7e73b936aca68949c973cae95db0e75d",
+    "bytes": 7072158,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L1_dt2_v1/UP_history.csv"
+  },
+  "controls_L1_dt2_v1/UP_snapshots.npz": {
+    "sha256": "81a5b064222047ad3da3370e6c2b5825defcf4f0754b00d917fc3b34417db34d",
+    "bytes": 14460098,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L1_dt2_v1/UP_snapshots.npz"
+  },
+  "controls_L1_dt2_v1/VM_history.csv": {
+    "sha256": "2f6fa4a0f620ac640a638bb117bbbe68dfc201dd12ab63a224978e3da6588523",
+    "bytes": 7232622,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L1_dt2_v1/VM_history.csv"
+  },
+  "controls_L1_dt2_v1/VM_snapshots.npz": {
+    "sha256": "3753d123135f536d4d15754f3950356075960764b515bace2808e64f88c08c3e",
+    "bytes": 15253746,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L1_dt2_v1/VM_snapshots.npz"
+  },
+  "controls_L2_dt2_recovery01_v1/A0_history.csv": {
+    "sha256": "815f46bd75c635a3c9140aae39e54371249c21045256e2280013b8138fd96b10",
+    "bytes": 7069891,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt2_recovery01_v1/A0_history.csv"
+  },
+  "controls_L2_dt2_recovery01_v1/A0_snapshots.npz": {
+    "sha256": "bc23dc58b3aba38b5c9b68b3edd012cd6bad267ba0245c658bd5bdf9311e5153",
+    "bytes": 59267952,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt2_recovery01_v1/A0_snapshots.npz"
+  },
+  "controls_L2_dt2_recovery01_v1/E1_history.csv": {
+    "sha256": "9fa3057a063d669b973751169ddd83aa48a691e893edddffa2ad358aca8a919b",
+    "bytes": 7069817,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt2_recovery01_v1/E1_history.csv"
+  },
+  "controls_L2_dt2_recovery01_v1/E1_snapshots.npz": {
+    "sha256": "e93b0348c79395eb163b58e00e2c4607a7e6452b0d7c6db120f483c8d46354f3",
+    "bytes": 59554355,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt2_recovery01_v1/E1_snapshots.npz"
+  },
+  "controls_L2_dt2_recovery01_v1/E2_history.csv": {
+    "sha256": "094dcd448dfe45dde37696abad468d646914222fb569a7d322aba5f3d60c5597",
+    "bytes": 7069829,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt2_recovery01_v1/E2_history.csv"
+  },
+  "controls_L2_dt2_recovery01_v1/E2_snapshots.npz": {
+    "sha256": "6c0076812e80a4182bff8cc60085d31f046d5d6891fa8c89559a4a20f5167baf",
+    "bytes": 59585239,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt2_recovery01_v1/E2_snapshots.npz"
+  },
+  "controls_L2_dt2_recovery01_v1/F1_history.csv": {
+    "sha256": "f34970e3282d06c9f80d8637348212b37a175e2cf1ab997c48def4ab9627a835",
+    "bytes": 7232743,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt2_recovery01_v1/F1_history.csv"
+  },
+  "controls_L2_dt2_recovery01_v1/F1_snapshots.npz": {
+    "sha256": "f224622c2f66fc458eafa990697f557fa90a985c2461edae37060059018f2b55",
+    "bytes": 59551372,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt2_recovery01_v1/F1_snapshots.npz"
+  },
+  "controls_L2_dt2_recovery01_v1/F2_history.csv": {
+    "sha256": "63e03c790f0e78fac9b15d3197d70fabd483bf24737b97ce2a23f1c70d16233c",
+    "bytes": 7232728,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt2_recovery01_v1/F2_history.csv"
+  },
+  "controls_L2_dt2_recovery01_v1/F2_snapshots.npz": {
+    "sha256": "530da51bb4b7257bd14d55a9108183902ee80b58bb30dcc00372e246987d7108",
+    "bytes": 59577669,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt2_recovery01_v1/F2_snapshots.npz"
+  },
+  "controls_L2_dt2_recovery01_v1/flow_snapshots.npz": {
+    "sha256": "b4ab22974915bc3aa15b1797dabb9572509596490c53bb50111d2d85c60e353a",
+    "bytes": 61879723,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt2_recovery01_v1/flow_snapshots.npz"
+  },
+  "controls_L2_dt2_recovery01_v1/P_history.csv": {
+    "sha256": "b1ec44e35d4332b92327f01893ac3190136182eaf5ccbb64b55bc6c891a1afc4",
+    "bytes": 7069936,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt2_recovery01_v1/P_history.csv"
+  },
+  "controls_L2_dt2_recovery01_v1/P_snapshots.npz": {
+    "sha256": "a97f16a53d00195988a61ff4a77f8a991f91f34ba9fe68535244b49f059d08c6",
+    "bytes": 59585831,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt2_recovery01_v1/P_snapshots.npz"
+  },
+  "controls_L2_dt2_recovery01_v1/SM_history.csv": {
+    "sha256": "3d5d641889c5f89485db1f4483651c5706c7e012205468af90864ef68efd6c5c",
+    "bytes": 7234033,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt2_recovery01_v1/SM_history.csv"
+  },
+  "controls_L2_dt2_recovery01_v1/SM_snapshots.npz": {
+    "sha256": "4b777d8e571db0f7ec147eab63e25056bcf490f675c1f0367c325c2bd46cdaba",
+    "bytes": 59896203,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt2_recovery01_v1/SM_snapshots.npz"
+  },
+  "controls_L2_dt2_recovery01_v1/steady_fields.npz": {
+    "sha256": "1b7b4decf158310b9a96d7dc63d3b701970044a092f5c37bd220cf2c802801ec",
+    "bytes": 7815085,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt2_recovery01_v1/steady_fields.npz"
+  },
+  "controls_L2_dt2_recovery01_v1/S_history.csv": {
+    "sha256": "2a5a85df500cbfdc2a7660801460a34f19b0b9195cf92a27cdaecce0355019ae",
+    "bytes": 7068556,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt2_recovery01_v1/S_history.csv"
+  },
+  "controls_L2_dt2_recovery01_v1/S_snapshots.npz": {
+    "sha256": "d49d0861b8a49e8c76639ae83fe82a97617cf7853ee2070b938fd7585a744602",
+    "bytes": 59938634,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt2_recovery01_v1/S_snapshots.npz"
+  },
+  "controls_L2_dt2_recovery01_v1/transport_clock.npz": {
+    "sha256": "5abdfceaeeb6881d776457478870305cadb5d146a38435b9d049edbb9c20e083",
+    "bytes": 259381,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt2_recovery01_v1/transport_clock.npz"
+  },
+  "controls_L2_dt2_recovery01_v1/UP_history.csv": {
+    "sha256": "cfb87d7f1928a1e4abdf66b8dc29fa4f78c54276da94107148bca2bf60245a35",
+    "bytes": 7069936,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt2_recovery01_v1/UP_history.csv"
+  },
+  "controls_L2_dt2_recovery01_v1/UP_snapshots.npz": {
+    "sha256": "1e69280972374fa496ad25233532d224eb6cb90194b56ad67d4394967831d2da",
+    "bytes": 59469234,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt2_recovery01_v1/UP_snapshots.npz"
+  },
+  "controls_L2_dt2_recovery01_v1/VM_history.csv": {
+    "sha256": "b83bc09012cadc0f72800d5557876458fe098890adedbdcbd14758400ad9d0c0",
+    "bytes": 7225384,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt2_recovery01_v1/VM_history.csv"
+  },
+  "controls_L2_dt2_recovery01_v1/VM_snapshots.npz": {
+    "sha256": "b4292d59e6b9f0e96f57d19f371591f859595ed1bcaf032829248e20546d18a3",
+    "bytes": 58967802,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt2_recovery01_v1/VM_snapshots.npz"
+  },
+  "controls_L2_dt4_v1/A0_history.csv": {
+    "sha256": "ebfef8ecc4036e270b11b6fcca86d5f9d9450ab61c6623ce9bfa42936f98e16c",
+    "bytes": 6738445,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt4_v1/A0_history.csv"
+  },
+  "controls_L2_dt4_v1/A0_snapshots.npz": {
+    "sha256": "5936b0660e05211749d5c213077c00b9fa726592596e7c04893daa93153a05af",
+    "bytes": 59330705,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt4_v1/A0_snapshots.npz"
+  },
+  "controls_L2_dt4_v1/E1_history.csv": {
+    "sha256": "1ebfeaf5ee8effcf34609b7391a70fbc389d90ee8429fef3ef317567540fb7f4",
+    "bytes": 6738546,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt4_v1/E1_history.csv"
+  },
+  "controls_L2_dt4_v1/E1_snapshots.npz": {
+    "sha256": "c97d7da1b4305bf60abd34314676dec42ddccbc8ecb3d8c9ac03e3c1f274973f",
+    "bytes": 59615944,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt4_v1/E1_snapshots.npz"
+  },
+  "controls_L2_dt4_v1/E2_history.csv": {
+    "sha256": "17a519d7a15210e9e261e0b3ebfaaff2931950f25e2bb0e2f83a1fa8970ef304",
+    "bytes": 6738576,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt4_v1/E2_history.csv"
+  },
+  "controls_L2_dt4_v1/E2_snapshots.npz": {
+    "sha256": "ea77a5b62351b8d21fd70fb3c81cc2220aed1e61838cb3e15057a9f57dd0f7a2",
+    "bytes": 59649769,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt4_v1/E2_snapshots.npz"
+  },
+  "controls_L2_dt4_v1/F1_history.csv": {
+    "sha256": "4b4c76d7ec836685a671d60d61884ed3d64fff35d28978cdb69a5fb9efc9a98d",
+    "bytes": 6893978,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt4_v1/F1_history.csv"
+  },
+  "controls_L2_dt4_v1/F1_snapshots.npz": {
+    "sha256": "afc0bb0f1e7b65dbbae2e2c08e74de7144248cb6486c24fcb459d01ab33bf73c",
+    "bytes": 59613619,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt4_v1/F1_snapshots.npz"
+  },
+  "controls_L2_dt4_v1/F2_history.csv": {
+    "sha256": "461dfc3b47772e65f462d5a098f36172941496e6a4abdda6703ac1a2113211c5",
+    "bytes": 6894106,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt4_v1/F2_history.csv"
+  },
+  "controls_L2_dt4_v1/F2_snapshots.npz": {
+    "sha256": "707d8a2a1c163cefea5d9ecbd92c6be818a19753d527adb3667a91247551e536",
+    "bytes": 59641565,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt4_v1/F2_snapshots.npz"
+  },
+  "controls_L2_dt4_v1/flow_snapshots.npz": {
+    "sha256": "b4ab22974915bc3aa15b1797dabb9572509596490c53bb50111d2d85c60e353a",
+    "bytes": 61879723,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt4_v1/flow_snapshots.npz"
+  },
+  "controls_L2_dt4_v1/P_history.csv": {
+    "sha256": "b7e791dac0195a97e77d284fca831b9ec4e4a9174b6d0bdf0bd1e83cc39a072a",
+    "bytes": 6738378,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt4_v1/P_history.csv"
+  },
+  "controls_L2_dt4_v1/P_snapshots.npz": {
+    "sha256": "6b830bcdb25e1efdc9f4226ad29f7c924949fd1d56334dbe75217784319916a1",
+    "bytes": 59646855,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt4_v1/P_snapshots.npz"
+  },
+  "controls_L2_dt4_v1/SM_history.csv": {
+    "sha256": "d461d10d75a182f404212cc4aec655f256b48c951b4f0cc9444dd1e2bcc796f9",
+    "bytes": 6893147,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt4_v1/SM_history.csv"
+  },
+  "controls_L2_dt4_v1/SM_snapshots.npz": {
+    "sha256": "d0cc739f6e43575af12472a274eb3a71942e37daedbc46ee48cdd66f4d467048",
+    "bytes": 59954711,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt4_v1/SM_snapshots.npz"
+  },
+  "controls_L2_dt4_v1/steady_fields.npz": {
+    "sha256": "1b7b4decf158310b9a96d7dc63d3b701970044a092f5c37bd220cf2c802801ec",
+    "bytes": 7815085,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt4_v1/steady_fields.npz"
+  },
+  "controls_L2_dt4_v1/S_history.csv": {
+    "sha256": "139bf370a13851014361a90a1d74e92c5ed4a16622bfea4ae935d38795239cdd",
+    "bytes": 6737553,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt4_v1/S_history.csv"
+  },
+  "controls_L2_dt4_v1/S_snapshots.npz": {
+    "sha256": "7609c4f24422bbc050846082860e1ed8a39de7ebe31de984eec3377ecf4bc885",
+    "bytes": 59999637,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt4_v1/S_snapshots.npz"
+  },
+  "controls_L2_dt4_v1/transport_clock.npz": {
+    "sha256": "d874ecd2a494ea66ac168f2d6add9d6e7f27386524efba82e26c23757b940067",
+    "bytes": 136145,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt4_v1/transport_clock.npz"
+  },
+  "controls_L2_dt4_v1/UP_history.csv": {
+    "sha256": "232bd4b4cc4d9a1729b2d6468a4ec8bcdbfae5dbe9fb8f08952a91af686db9f8",
+    "bytes": 6738378,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt4_v1/UP_history.csv"
+  },
+  "controls_L2_dt4_v1/UP_snapshots.npz": {
+    "sha256": "58ec9af60a521799848b4c9ac803e6961e181b464a656f3816274a769a4b28e1",
+    "bytes": 59528963,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt4_v1/UP_snapshots.npz"
+  },
+  "controls_L2_dt4_v1/VM_history.csv": {
+    "sha256": "5016bfdbc098387d021a710e21a3d0bdfd57e2da49cf404b19acdc5f0b90c5cd",
+    "bytes": 6887029,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt4_v1/VM_history.csv"
+  },
+  "controls_L2_dt4_v1/VM_snapshots.npz": {
+    "sha256": "a8a674195ea848af3b3d42457a53e32d271c5991e368a678978ab95a67866822",
+    "bytes": 59021091,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/controls_L2_dt4_v1/VM_snapshots.npz"
+  },
+  "verification_reference_BVI_L3_dt2_recovery01_v1/B_history.csv": {
+    "sha256": "6f9fd90468b6055ab0cfd4611b3e8b644d37139b0c21f6dd78b194f647529ee4",
+    "bytes": 7067000,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/verification_reference_BVI_L3_dt2_recovery01_v1/B_history.csv"
+  },
+  "verification_reference_BVI_L3_dt2_recovery01_v1/B_snapshots.npz": {
+    "sha256": "092ffad9527432ef6e0ebad22d37daaa852325ccc96a29fc600f28acf9f63d29",
+    "bytes": 232323462,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/verification_reference_BVI_L3_dt2_recovery01_v1/B_snapshots.npz"
+  },
+  "verification_reference_BVI_L3_dt2_recovery01_v1/flow_snapshots.npz": {
+    "sha256": "50b8bc585a24a2da572f45a7b8a347b9ac00f1f738a54d99a636a85155fa0e93",
+    "bytes": 254390876,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/verification_reference_BVI_L3_dt2_recovery01_v1/flow_snapshots.npz"
+  },
+  "verification_reference_BVI_L3_dt2_recovery01_v1/forcing.npz": {
+    "sha256": "629ae7d9acb89c33936fdf964599d3a604a47f007a31c44d6a8a80c0f3b80cdf",
+    "bytes": 703797,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/verification_reference_BVI_L3_dt2_recovery01_v1/forcing.npz"
+  },
+  "verification_reference_BVI_L3_dt2_recovery01_v1/I_history.csv": {
+    "sha256": "c073cdcf443ce08d2fae19022803f09135c5f55b045abbbff4c17c138a4e62e2",
+    "bytes": 7055798,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/verification_reference_BVI_L3_dt2_recovery01_v1/I_history.csv"
+  },
+  "verification_reference_BVI_L3_dt2_recovery01_v1/I_snapshots.npz": {
+    "sha256": "8341b1dfedf58ec698338901c741019f07ea6ab9a230f61cf11fb24e6e2eb442",
+    "bytes": 191925415,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/verification_reference_BVI_L3_dt2_recovery01_v1/I_snapshots.npz"
+  },
+  "verification_reference_BVI_L3_dt2_recovery01_v1/summary.json": {
+    "sha256": "f9d63e470e12797e83ca1f44b734969df7ee8f97f057fa43e210bb32a604e2c0",
+    "bytes": 43199,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/verification_reference_BVI_L3_dt2_recovery01_v1/summary.json"
+  },
+  "verification_reference_BVI_L3_dt2_recovery01_v1/transport_clock.npz": {
+    "sha256": "5abdfceaeeb6881d776457478870305cadb5d146a38435b9d049edbb9c20e083",
+    "bytes": 259381,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/verification_reference_BVI_L3_dt2_recovery01_v1/transport_clock.npz"
+  },
+  "verification_reference_BVI_L3_dt2_recovery01_v1/V_history.csv": {
+    "sha256": "669b2253ffe60777002a7176c71e95c5f78b70025d0065bf9a5b6d0264f05968",
+    "bytes": 7059237,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/verification_reference_BVI_L3_dt2_recovery01_v1/V_history.csv"
+  },
+  "verification_reference_BVI_L3_dt2_recovery01_v1/V_snapshots.npz": {
+    "sha256": "8bf8541f75b34eb10cdbf319a71c5d386f758ecc07dae2d4d40ebd61f8a72217",
+    "bytes": 234602547,
+    "original_relative_to_stage": "runs/adi_kinetic_extension_v1/verification_reference_BVI_L3_dt2_recovery01_v1/V_snapshots.npz"
+  }
+}

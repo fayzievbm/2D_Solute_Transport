@@ -1,0 +1,60 @@
+{
+  "source_version": 3,
+  "status": "Frozen before bounded scalar/dense one-step tests; no outcome or efficacy claim",
+  "sources": {
+    "adi_extension_transport.py": "ecb7883deb7b87587d699450b8cfa62285f22c3791d0e65ac89c5afd4fe78b30",
+    "extension_diagnostics.py": "e7b2c06690ec9d578d8d421cd49cb27b07f0921add1ff60a7dcaee4d62e525d4",
+    "fixture_definitions.py": "d4aa445e58611a4b76a2aa7e121b133819aa608f3321c6f67843c4bae5bde17b",
+    "freeze_extension_sources.py": "5e953e06ba2c6cb67c8c86e32411b5edc8fe2acbf285321dbeadb00a9b291dd1",
+    "prepare_extension_source.py": "b63c4077749110bffaf294f74c3f8ebe17b7dc3ca31b5b2eef53536848f76231",
+    "reaction_stable.py": "c11a2734a7391b3032742d3e0b6e487c51eecbe40e6683e885042a85ceaa2718",
+    "test_extension.py": "4517cd92ee7d20a3c3137febef91f3058ddff9baab972100701bafc8671c5725",
+    "extension_api_template.txt": "9db50484aee7b753985777ca9ce691f502f925a465b4a177557ba303cf27b41e",
+    "fixtures_small.npz": "9f799e70146591335ce7ad3be2fdc09552a1c1e694e68110cb55eef419a5b22e",
+    "shared_scalar_provenance.json": "818599d9624cd9b99fa953dc7d200af52ce46a0503cfcc44b8508433ac6ae484"
+  },
+  "protocol_and_review_inputs": {
+    "independent_audit/transport_prototype_source_smalltest_protocol_v1.json": "572dcd0707d63deca595aa1b98e78be0a9698ef37da6f9259a544c031e4a39e8",
+    "independent_audit/transport_prototype_methods_artifact_clock_addendum_01.json": "807061d1f29b8902d17dec1044d86952c406fd6a44d32d070573a7c948c26a3c",
+    "independent_audit/transport_prototype_boundary_artifact_addendum_02.json": "f488853cd866b4e7c7d284c9d7a3cfcb384bb5809a509b5dc97b9e0543855cef",
+    "independent_audit/shared_reaction_c11_review_02/shared_scalar_review.json": "b7eab691ddf4ce320d63c81145df149f76b393eab7c3a9de9c62f31f149d41f0"
+  },
+  "transitive_frozen_sources": {
+    "reaction_controls.py": "cd8ac85ca462e8992d05a5e894e2785adef56029c7d1e0dd18b0fe61d46a2354",
+    "run_mechanisms.py": "a7acf3cf60bd318aa925038b9de703185de07784a40478a46bd97753c6f6b9e8",
+    "steady_reference.py": "b2eea73b9f89917f6e6c8fa9282d2b3a4dd623ba74b1e46bc70161c118f67215",
+    "transport_control.py": "08f08c2e98e2bde094005348f35164df7df084c02d6bde4f1dc2b928a3f263de",
+    "base/reaction_kernels.py": "edb9da1c08dd6994911b240934acf069e0e28eb321c93829db23d913e3c8eb75",
+    "base/run_full15h.py": "c354aff877828540e96d7b25ec6b105f5dda839521daffe27f8e2091a8c127e8",
+    "base/storage_transport.py": "dbd71ff9e96d7cff180dd034b7fecb43a8cf2b8c90e01519b437c4dbcd877aa1",
+    "base/legacy/blocked_base.py": "5998599bd077f5ce51ad40fdd09854436ba3b9bc918014a56c9956c95cc38ca2",
+    "base/legacy/blocked_solver.py": "be3d38b68a16dc3ee0418e0b882b7284d33bed8b594b7c7c914ec71ea6657d0b",
+    "base/legacy/blocked_transport.py": "768dfc80983009b4ace365d62a9650d5fe9655f1ebac7151564a8789642e3a6f",
+    "base/legacy/corrected_solver.py": "f304ad01dce0e81e62cfc60ddce689a8b3303a1a38a812bb9a1c0c495f66e4c7",
+    "base/legacy/floating_point.py": "f16be2390a501bf4a093bb599bff4329fccdd9d0f3efb8dae4d684e8459d1987",
+    "base/legacy/pressure_implicit.py": "c9ba137f907289859684a7eb59ad731eeb488779dd775fd1540de53cc0e4028f",
+    "base/legacy/reference_solver.py": "eaf91563af082d4e397a1eef564eaaf9c68bd16f121e1e3b58ae6c554afeae69",
+    "base/legacy/worker_floating_point.py": "8b04c01816673fd9fa53745d41a73df57baedb26dafceeeb3a67d92b0a498b03"
+  },
+  "shared_frozen_copy_sha256": "c11a2734a7391b3032742d3e0b6e487c51eecbe40e6683e885042a85ceaa2718",
+  "operator_exact_generator_reconstruction_verified": true,
+  "operator_diff_sha256": "d111cf56060fe3f00e8b56278b6537f682d4774c567e5a183ae1c71d86441184",
+  "declared_changes": "Rate-only effective nonnegative argument, branch-integrated stable transfer, explicit scalar status/completion/domain/pivot guards and read-only diagnostics",
+  "preserved_ADI_spatial_clock": "delta*(Xmid+Ystart),delta*(Xmid+Yend)",
+  "new_candidate_clock": "160s post-switch startup, quarter first argument; original800s initial startup",
+  "raw_aqueous_clipping": false,
+  "exact_raw_aqueous_positivity_claimed": false,
+  "max_authorized_synthetic_grid": [
+    32,
+    24
+  ],
+  "authorized_steps_per_case": 1,
+  "method_PDE_execution_authorized": false,
+  "full_campaign_authorized": false,
+  "method_selected": false,
+  "publication_outcomes": false,
+  "no_original_files_changed": true,
+  "previous_pre_execution_manifest_sha256": "a90eeafc7d62dd4e2c874f8d1bdcaf67c124076e89678c13bb86793e939781a5",
+  "previous_source_archive_map_sha256": "6e69587cb23843e062b822845be3c6f229b5548cf6cdebc4d1f7515156430da3",
+  "previous_source_archive_map_relative_to_stage": "verification/adi_extension_prototype_v1/source_sealed_v2/sealed_source_path_map.json"
+}

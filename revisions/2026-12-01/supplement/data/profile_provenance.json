@@ -1,0 +1,38 @@
+{
+  "B": {
+    "source_sha256": "d7a87cf6ad303bef7333bbf0fb9588629484114b65be7554ab3c00db27eb0df3",
+    "operation": "native interior slice at y=0.4 m, final saved time"
+  },
+  "E1": {
+    "source_sha256": "e93b0348c79395eb163b58e00e2c4607a7e6452b0d7c6db120f483c8d46354f3",
+    "operation": "native interior slice at y=0.4 m, final saved time"
+  },
+  "E2": {
+    "source_sha256": "6c0076812e80a4182bff8cc60085d31f046d5d6891fa8c89559a4a20f5167baf",
+    "operation": "native interior slice at y=0.4 m, final saved time"
+  },
+  "F1": {
+    "source_sha256": "f224622c2f66fc458eafa990697f557fa90a985c2461edae37060059018f2b55",
+    "operation": "native interior slice at y=0.4 m, final saved time"
+  },
+  "F2": {
+    "source_sha256": "530da51bb4b7257bd14d55a9108183902ee80b58bb30dcc00372e246987d7108",
+    "operation": "native interior slice at y=0.4 m, final saved time"
+  },
+  "B_L2": {
+    "source_sha256": "d7a87cf6ad303bef7333bbf0fb9588629484114b65be7554ab3c00db27eb0df3",
+    "operation": "same linear midline interpolation as the verified front figure; actual inlet and zero outlet added"
+  },
+  "B_L3": {
+    "source_sha256": "092ffad9527432ef6e0ebad22d37daaa852325ccc96a29fc600f28acf9f63d29",
+    "operation": "same linear midline interpolation as the verified front figure; actual inlet and zero outlet added"
+  },
+  "V_L2": {
+    "source_sha256": "f41da3e99d9f39b4f45f10d7ff5969fbcaf75df5e951e99e61eabd1b7d10281c",
+    "operation": "same linear midline interpolation as the verified front figure; actual inlet and zero outlet added"
+  },
+  "V_L3": {
+    "source_sha256": "8bf8541f75b34eb10cdbf319a71c5d386f758ecc07dae2d4d40ebd61f8a72217",
+    "operation": "same linear midline interpolation as the verified front figure; actual inlet and zero outlet added"
+  }
+}

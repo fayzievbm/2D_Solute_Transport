@@ -1,0 +1,141 @@
+class StepRejected(ValueError):
+    """No accepted result. Arrays retain their explicitly stated failure scope."""
+    def __init__(self,cause,info,capture,completion,initial,working,half_fields,core_completed):
+        super().__init__(str(cause));self.original_exception_type=type(cause).__name__
+        self.observation=info.copy();self.parallel_completion=completion.copy()
+        self.captured_state=capture;self.initial_state=initial;self.working_state=working
+        self.raw_half_fields=half_fields;self.core_completed=core_completed;self.step_accepted=False
+        self.captured_state_observed=bool(np.any(info[:,1]));self.partial_work=not core_completed
+        self.captured_state_role='Observed rejected stage; partial/uninitialized cells possible if completion failed' if self.captured_state_observed else 'Before-call fallback only; do not infer an unobserved intermediate'
+
+CANDIDATE_CLOCK={'profile':'candidate160','initial_startup_s':800.,'initial_first_argument':'1e-4*(dt/4)',
+    'post_switch_time_s':18000.,'post_switch_startup_s':160.,'restart_first_argument':'0.25*1e-4*(dt/4)',
+    'source_jump_smoothed':False,'all_cases_require_new_method_same_clock_forcing':True}
+
+def _contains_negative_nonzero(array):
+    u=array.view(np.uint64)
+    return bool(np.any(((u&np.uint64(0x8000000000000000))!=0)&((u&np.uint64(0x7fffffffffffffff))!=0)))
+
+def _full_hydraulic_report(B0,B1,wx,wy0,wy1,vx,vy,delta):
+    h=2*delta;vol=vx[:,None]*vy[None,:]
+    dx=(wx[1:]-wx[:-1])/vx[:,None]
+    dy0=(wy0[:,1:]-wy0[:,:-1])/vy[None,:];dy1=(wy1[:,1:]-wy1[:,:-1])/vy[None,:]
+    rate=(B1-B0)/h+dx+.5*(dy0+dy1)
+    change=float(np.sum(vol*(B1-B0)))
+    water=h*float(np.dot(vy,wx[0]-wx[-1]))+delta*float(np.dot(vx,wy0[:,0]-wy0[:,-1]+wy1[:,0]-wy1[:,-1]))
+    report=dict(clock='hXmid+delta*(Ystart+Yend)',max_rate=float(np.max(abs(rate))),
+        L1_amount=h*float(np.sum(vol*abs(rate))),signed_amount=h*float(np.sum(vol*rate)),
+        content_change=change,actual_boundary_water_input=water,content_change_minus_boundary_input=change-water,
+        defect_is_physical_source=False)
+    if not all(np.isfinite(v) for v in report.values() if isinstance(v,float)):raise ValueError('Nonfinite full-step hydraulic diagnostic')
+    return report
+
+def advance_control(c,a,b,wx_mid,wy_start,wy_end,Dx_faces,Dy_faces,hx,hy,vx,vy,inlet_fraction,
+        delta,inlet_c,parameters,B_start,B_half,B_end,reaction_kernel=reaction_stable,
+        start_time=0.,outlet_c=0.,*,target_inlet_rate=None,hydraulic_metrics=None,execution=None):
+    """Permit-gated production-capable operator; preparation alone grants no run.
+
+    Physical kernels are the exact approved ADIv3 bodies. The caller MUST use
+    trial state/ledgers and commit only after this entire call and postchecks.
+    Errors anywhere, including diagnostics, carry observed/partial scope.
+    """
+    if not isinstance(c,np.ndarray) or c.ndim!=2:raise ValueError('Two-dimensional aqueous array required')
+    nx,ny=c.shape
+    require_call(execution,(nx,ny),reaction_kernel is reaction_stable)
+    arrays=((c,(nx,ny),'c'),(a,(nx,ny),'a'),(b,(nx,ny),'b'),
+        (B_start,(nx,ny),'B_start'),(B_half,(nx,ny),'B_half'),(B_end,(nx,ny),'B_end'),
+        (wx_mid,(nx+1,ny),'wx'),(wy_start,(nx,ny+1),'wy_start'),(wy_end,(nx,ny+1),'wy_end'),
+        (Dx_faces,(nx+1,ny),'Dx'),(Dy_faces,(nx,ny+1),'Dy'),
+        (hx,(nx+1,),'hx'),(hy,(ny+1,),'hy'),(vx,(nx,),'vx'),(vy,(ny,),'vy'),
+        (inlet_fraction,(ny,),'inlet_fraction'),(parameters,(14,),'parameters'))
+    for value,shape,name in arrays:
+        if not isinstance(value,np.ndarray) or value.shape!=shape or value.dtype!=np.float64 or not value.flags.c_contiguous:
+            raise ValueError('Expected contiguous float64 '+name+' with shape '+str(shape))
+        if not np.isfinite(value).all():raise ValueError('Nonfinite '+name)
+    for state in (c,a,b):
+        if not state.flags.writeable:raise ValueError('In-place states must be writable')
+    for i,state in enumerate((c,a,b)):
+        if any(np.shares_memory(state,v) for v in (c,a,b)[i+1:]) or any(np.shares_memory(state,v) for v,_,_ in arrays[3:]):
+            raise ValueError('State aliases another state or fixed input')
+    delta=float(delta);start_time=float(start_time);inlet_c=float(inlet_c);outlet_c=float(outlet_c)
+    if not np.isfinite(delta) or not(0.<delta<=2.):raise ValueError('Declared half-step requires0<delta<=2s')
+    if not np.isfinite(start_time) or start_time<0.:raise ValueError('Finite nonnegative start time required')
+    require_nonnegative_boundary(inlet_c);require_nonnegative_boundary(outlet_c)
+    if min(B_start.min(),B_half.min(),B_end.min(),hx.min(),hy.min(),vx.min(),vy.min())<=0.:raise ValueError('Positive content/distances/volumes required')
+    if any(_contains_negative_nonzero(q) for q in (Dx_faces,Dy_faces,inlet_fraction,parameters)) or parameters[0]<=0.:
+        raise ValueError('Negative coefficient/fraction or nonpositive theta')
+    if np.any(inlet_fraction>1.) or not(0.<parameters[4]<parameters[2] and 0.<parameters[5]<=parameters[3]):raise ValueError('Invalid fractions/thresholds/capacities')
+    for field in (wy_start,wy_end):
+        wall=np.concatenate((field[:,0],field[:,-1])).view(np.uint64)
+        if np.any((wall&np.uint64(0x7fffffffffffffff))!=0):raise ValueError('Exactly impermeable Y walls required')
+    hyd0=_base.hydraulic_content_metrics(B_start,B_half,B_end,wx_mid,wy_start,wy_end,vx,vy,delta)
+    if not np.isfinite(hyd0).all():raise ValueError('Nonfinite actual ADI hydraulic metrics')
+    if hydraulic_metrics is None:hyd=hyd0
+    else:
+        if not isinstance(hydraulic_metrics,np.ndarray) or hydraulic_metrics.shape!=(2,4) or hydraulic_metrics.dtype!=np.float64:
+            raise ValueError('Shared hydraulic metrics require float64 shape2x4')
+        if not np.isfinite(hydraulic_metrics).all() or not np.array_equal(hydraulic_metrics,hyd0):raise ValueError('Shared hydraulic metrics differ from actual ADI clock')
+        hyd=hydraulic_metrics
+    target=None if target_inlet_rate is None else float(target_inlet_rate)
+    if target is not None and not np.isfinite(target):raise ValueError('Finite target rate required')
+    info=np.zeros((2,12));capture=np.stack((c.copy(),a.copy(),b.copy()))
+    initial=np.stack((c.copy(),a.copy(),b.copy()));completion=np.full((3,max(nx,(ny+15)//16)+1),np.nan)
+    erfield=np.zeros((2,nx,ny));pivots=np.full((2,nx,ny),np.nan)
+    core_completed=False;half_fields=None
+    args=(c,a,b,wx_mid,wy_start,wy_end,Dx_faces,Dy_faces,hx,hy,vx,vy,inlet_fraction,delta)
+    tail=(parameters,B_start,B_half,B_end,reaction_kernel,start_time,outlet_c,info,capture,completion,erfield,pivots)
+    try:
+        verify_domain(c,a,b,parameters,1,start_time,delta,start_time,info,capture)
+        if target is None:
+            actual=inlet_c;metrics,left,right,events,cX,extension_events,aX,bX=_fixed_stages(*args,actual,*tail)
+            J0,J1=np.nan,np.nan;residual=0.;scale=0.
+        else:
+            metrics,left,right,events,actual,J0,J1,cX,extension_events,aX,bX=_matched_stages(*args,target,*tail)
+            rate=float((metrics[0,4]+metrics[0,5])/delta);residual=rate-target
+            scale=abs(J0)+abs(actual*J1)+abs(target)+1e-300
+            if abs(residual)>max(4096*np.finfo(float).eps*scale,1e-30):raise ArithmeticError('Applied inlet rate misses the target')
+        core_completed=True;half_fields=(cX,aX,bX)
+        if not np.isfinite(metrics).all():raise ValueError('Nonfinite returned metrics')
+        metrics[:,14:18]=hyd
+        gross=_gross_boundaries(left,right,wx_mid,Dx_faces,hx,vy,inlet_fraction,actual,outlet_c,parameters[0],delta)
+        if not np.isfinite(gross).all():raise ValueError('Nonfinite gross boundary amounts')
+        signed=gross[:,0]-gross[:,1]-gross[:,2]+gross[:,3]
+        for stage in range(2):
+            tolerance=4096*np.finfo(float).eps*max(float(np.sum(abs(gross[stage]))),1e-300)
+            if abs(signed[stage]-metrics[stage,1])>max(tolerance,1e-30):raise ArithmeticError('Gross/net boundary reconciliation failed')
+        volume=vx[:,None]*vy[None,:]
+        initial_inventory=float(np.sum(volume*(B_start*initial[0]+initial[1]+initial[2])))
+        inventory=float(np.sum(volume*(B_end*c+a+b)))
+        loss=float(metrics[:,8:11].sum());R=inventory-initial_inventory-float(metrics[:,1].sum())+loss
+        if not np.isfinite(initial_inventory+inventory+loss+R):raise ValueError('Nonfinite physical inventory/loss/residual')
+        bounds=step_bounds(initial[0],cX,c,B_start,B_half,B_end,vx,vy,delta,parameters,erfield,metrics,
+            wx_mid,Dx_faces,hx,inlet_fraction)
+        leftbits=left.view(np.uint64);rightbits=right.view(np.uint64)
+        ln=((leftbits&np.uint64(0x8000000000000000))!=0)&((leftbits&np.uint64(0x7fffffffffffffff))!=0)
+        rn=((rightbits&np.uint64(0x8000000000000000))!=0)&((rightbits&np.uint64(0x7fffffffffffffff))!=0)
+        plusgross=_gross_boundaries(np.where(ln,0.,left),np.where(rn,0.,right),wx_mid,Dx_faces,hx,vy,
+            inlet_fraction,actual,outlet_c,parameters[0],delta)
+        if not np.isfinite(plusgross).all():raise ValueError('Nonfinite diagnostic cplus boundary flux')
+        E=bounds['grouped_E_signed_interval'];ER=Interval(exact(R)-E.upper,exact(R)-E.lower)
+        positive_input=float(np.sum(gross[:,0]+gross[:,3]))
+        gc=bounds['Gc_native_estimates'];gc_pos=sum(q['positive_native_estimate'] for q in gc);gc_neg=sum(q['negative_native_estimate'] for q in gc)
+        extras=dict(stage_gross_boundary=gross,inlet_net_rate=float(np.sum(metrics[:,4:6])/(2*delta)),
+            target_inlet_rate_residual=float(residual),target_inlet_rate_residual_scale=float(scale),affine_J0=float(J0),affine_J1=float(J1),
+            stage_events=events,event_names=EVENT_NAMES,extension_involved_event_support=extension_events,
+            raw_intermediate_c=cX.copy(),raw_intermediate_ca=aX,raw_intermediate_cp=bX,
+            grouped_e_r=erfield.copy(),thomas_pivots=pivots.copy(),parallel_completion=completion.copy(),
+            scalar_status_and_complete_work_verified=True,fast_artifact_bounds=bounds,
+            initial_inventory=initial_inventory,inventory=inventory,raw_physical_mass_residual=R,
+            step_only_mass_scale_S=initial_inventory+positive_input,
+            grouped_E_native_estimate=bounds['grouped_E_native_estimate'],R_minus_E_interval=ER,
+            R_minus_E_native_estimate=R-bounds['grouped_E_native_estimate'],physical_R_uncorrected=True,
+            signed_Gc_metric=float(metrics[:,10].sum()),positive_Gc_native_estimate=gc_pos,negative_Gc_native_estimate=gc_neg,
+            native_Gc_reconstruction_discrepancy=gc_pos-gc_neg-float(metrics[:,10].sum()),
+            boundary_cplus_gross_diagnostic=plusgross,boundary_cplus_flux_applied=False,
+            native_positive_input_difference_from_cplus=positive_input-float(np.sum(plusgross[:,0]+plusgross[:,3])),
+            physical_full_step_hydraulic_defect=_full_hydraulic_report(B_start,B_end,wx_mid,wy_start,wy_end,vx,vy,delta),
+            raw_state_clipped=False,exact_raw_aqueous_positivity_claimed=False,candidate_clock=dict(CANDIDATE_CLOCK),
+            execution_role=execution.role,source_manifest_sha256=execution.manifest_sha256)
+        return metrics,float(actual),extras
+    except BaseException as exc:
+        raise StepRejected(exc,info,capture,completion,initial,(c,a,b),half_fields,core_completed) from exc

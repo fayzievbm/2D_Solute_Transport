@@ -1,0 +1,237 @@
+{
+  "all_37_original_numbered_equations_accounted_for": true,
+  "original_to_current": {
+    "1": {
+      "current": [
+        "1"
+      ],
+      "status": "retained"
+    },
+    "2": {
+      "current": [
+        "2"
+      ],
+      "status": "constant-permeability specialization used in the actual model"
+    },
+    "3": {
+      "current": [
+        "2"
+      ],
+      "status": "retained"
+    },
+    "4": {
+      "current": [
+        "C1"
+      ],
+      "status": "explicit initial pressure"
+    },
+    "5": {
+      "current": [
+        "C1"
+      ],
+      "status": "finite inlet pressure"
+    },
+    "6": {
+      "current": [
+        "C1"
+      ],
+      "status": "impermeable upstream segments"
+    },
+    "7": {
+      "current": [
+        "C1"
+      ],
+      "status": "finite numerical outlet at ambient pressure"
+    },
+    "8": {
+      "current": [
+        "C1"
+      ],
+      "status": "impermeable transverse walls"
+    },
+    "9": {
+      "current": [
+        "4"
+      ],
+      "status": "corrected effective mobile storage"
+    },
+    "10": {
+      "current": [
+        "5"
+      ],
+      "status": "completed active-threshold behavior"
+    },
+    "11": {
+      "current": [
+        "6"
+      ],
+      "status": "passive law retained"
+    },
+    "12": {
+      "current": [
+        "C2"
+      ],
+      "status": "explicit zero initial solute states"
+    },
+    "13": {
+      "current": [
+        "C2",
+        "A3",
+        "A5"
+      ],
+      "status": "case-specific finite inlet history"
+    },
+    "14": {
+      "current": [
+        "C2"
+      ],
+      "status": "impermeable solute boundaries"
+    },
+    "15": {
+      "current": [
+        "C2"
+      ],
+      "status": "finite numerical outlet"
+    },
+    "16": {
+      "current": [
+        "C2"
+      ],
+      "status": "transverse no-flux condition"
+    },
+    "17": {
+      "current": [
+        "8"
+      ],
+      "status": "control-volume widths/areas"
+    },
+    "18": {
+      "current": [
+        "C3"
+      ],
+      "status": "pressure method of lines"
+    },
+    "19": {
+      "current": [
+        "C3"
+      ],
+      "status": "implicit pressure correction"
+    },
+    "20": {
+      "current": [
+        "C4"
+      ],
+      "status": "interior face Darcy velocity"
+    },
+    "21": {
+      "current": [
+        "C5"
+      ],
+      "status": "full/half step and query clock"
+    },
+    "22": {
+      "current": [
+        "10",
+        "B1"
+      ],
+      "status": "active Euler update replaced by event-resolved integration; passive constrained explicit update retained"
+    },
+    "23": {
+      "current": [
+        "10",
+        "11"
+      ],
+      "status": "physical retained transfer and degradation accounting"
+    },
+    "24": {
+      "current": [
+        "C6",
+        "C7"
+      ],
+      "status": "face averages and signed physical flux"
+    },
+    "25": {
+      "current": [
+        "9",
+        "C7"
+      ],
+      "status": "advective/dispersive shared face flux"
+    },
+    "26": {
+      "current": [
+        "9"
+      ],
+      "status": "conservative directional operator"
+    },
+    "27": {
+      "current": [
+        "11"
+      ],
+      "status": "first conservative Bc stage"
+    },
+    "28": {
+      "current": [
+        "11"
+      ],
+      "status": "second conservative Bc stage"
+    },
+    "29": {
+      "current": [
+        "C8"
+      ],
+      "status": "storage-consistent tridiagonal coefficients"
+    },
+    "30": {
+      "current": [
+        "C9"
+      ],
+      "status": "storage-consistent stage right-hand sides"
+    },
+    "31": {
+      "current": [
+        "12",
+        "13",
+        "C12"
+      ],
+      "status": "inventory and conservation ledger"
+    },
+    "32": {
+      "current": [
+        "A3"
+      ],
+      "status": "exponential concentration ramps"
+    },
+    "33": {
+      "current": [
+        "C13"
+      ],
+      "status": "alternative sinusoidal expression retained as an unsimulated definition only"
+    },
+    "34": {
+      "current": [
+        "4"
+      ],
+      "status": "corrected conservative scalar-dispersion form"
+    },
+    "35": {
+      "current": [
+        "7"
+      ],
+      "status": "prescribed dispersion field"
+    },
+    "36": {
+      "current": [
+        "C10"
+      ],
+      "status": "expanded balance consistent with hydraulic storage"
+    },
+    "37": {
+      "current": [
+        "C11"
+      ],
+      "status": "dispersion gradients retained"
+    }
+  },
+  "existing_current_equations_preserved": true,
+  "note": "Equations are retained or explicitly updated to the actual corrected formulation. The alternative sinusoidal history has no simulated case or reported result."
+}

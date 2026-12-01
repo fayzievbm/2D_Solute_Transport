@@ -1,0 +1,60 @@
+{
+  "revision": 1,
+  "parent_protocol": {"relative_to_stage": "independent_audit/transport_prototype_source_smalltest_protocol_v1.json", "sha256": "572dcd0707d63deca595aa1b98e78be0a9698ef37da6f9259a544c031e4a39e8"},
+  "authorization_scope_unchanged": "Source/scalar/dense one-step preflight only. This fixes method-specific accounting, artifact budgets and an a-priori candidate clock; no multi-step method PDE pilot, full campaign, efficacy selection or publication is authorized.",
+  "hydraulic_scope_correction": "The parent protocol's directional2divX/2divY metrics and fullhX+hYend quadrature are BE/Lie ONLY. They must not be applied to the ADI extension. The old corrected ADI hydraulic helper is not defective on this account.",
+  "BE_Lie_hydraulics": {
+    "stage0_rate": "(Bh-B0)/delta+2*divX_mid",
+    "stage1_rate": "(B1-Bh)/delta+2*divY_end",
+    "stage_metrics14_17": "Maxrate,delta-integrated absolute/signed amount and capacitychange: explicitly algorithmic STORAGE/FLOW SPLIT; perstage quantities need not vanish with refinement.",
+    "physical_fullstep_rate": "(B1-B0)/h+divX_mid+divY_end",
+    "actual_water_quadrature": "hX_mid+hY_end; Yboundaryflux0 in this domain",
+    "separate_physical_report": "Physical fullstep maxrate,h-integrated absolute/signed amount and totalcapacitychange versus actual boundarywater. Do not call the splitstage defect a physical source or physical accuracy measure."
+  },
+  "ADI_extension_hydraulics": {
+    "stage0_rate": "(Bh-B0)/delta+divX_mid+divY_start",
+    "stage1_rate": "(B1-Bh)/delta+divX_mid+divY_end",
+    "stage_metrics14_17": "Original corrected ADI half-clock hydraulic compatibility: maxrate,delta-integrated absolute/signed amount and capacitychange.",
+    "physical_fullstep_rate": "(B1-B0)/h+divX_mid+0.5*(divY_start+divY_end)",
+    "actual_water_quadrature": "hX_mid+delta*(Y_start+Y_end); Yboundaryflux0 in this domain",
+    "separate_physical_report": "Report combined fullstep maxrate,h-integrated absolute/signed amount,capacitychange and boundarywater; preserve actual quadrature. No BE2div directional substitution."
+  },
+  "ADI_artifact_definitions": {
+    "negative_part": "c_minus=max(-rawc,0), diagnostic only; do not alter rawc. Keep counts/minima and signedzero/normal/subnormal distinctions.",
+    "mass_scale_S": "M0_total_physical_phase_plus_aqueous + final_gross_positive_solute_input. For fresh manuscript cases M0=0. No hidden epsilon denominator; ifS=0 every artifact numerator must be exactly0 or the artifact gate fails.",
+    "max_negative_mobile_inventory": "Maximum over all relevant raw inputs and outputs of sum(volume*B*c_minus), including c0/B0,cX/Bh,c1/B1; normalized byS.",
+    "unweighted_input_exposure": "Sum over actual reaction halfsteps delta*sum(volume*c_minus) at raw reaction inputs c0 and cX. Units normalized concentration*area*time; record raw exposure without B.",
+    "direct_kinetic_input_perturbation": "(max(bar,baa)+bp)*unweighted_input_exposure; normalize byS. This bounds direct held-c driving perturbation, not the nonlinear full-solution/event error.",
+    "Bweighted_input_exposure": "Sum delta*sum(volume*B_input*c_minus), using B0 for reactioninputc0 and Bh for reactioninputcX. Report raw units and mean normalized exposure divided by totalelapsedtime*S.",
+    "negative_aqueous_degradation": "Sum delta*lambda_c*[sum(volume*Bh*cX_minus)+sum(volume*B1*c1_minus)] from implicit stage OUTPUT rawc. Normalize byS. Also record positiveGc,signedGc=positiveGc-negativeGc, and reconstruction discrepancy; never clip negativeGc.",
+    "event_scope": "Reaction/event diagnostics use the same c_eff. Record extension-involved event support; a small direct driving perturbation is not a rigorous guarantee that threshold/event counts are unchanged.",
+    "accumulation": "Avoid silently reporting zero when FP flushing/underflow affects diagnostics. Preserve raw negative counts/minima and use unflushed/scaled accumulation or explicit underflow upper bounds; any missing representable contribution must be bounded below the declared budget, not masked."
+  },
+  "ADI_artifact_gates_predeclared_before_method_outputs": {
+    "independent_raw_lower_bound": -1e-12,
+    "normalized_artifact_cap": 1e-11,
+    "normalized_significance_floor_formula": "4096*epsilon_float64",
+    "normalized_significance_floor": 9.094947017729282e-13,
+    "capped_measures": ["max_negative_mobile_inventory/S", "direct_kinetic_input_perturbation/S", "negative_aqueous_degradation/S", "Bweighted_input_exposure/(elapsedtime*S)"],
+    "refinement_rule": "Every capped measure must stay<=cap. For a spatial/temporal pair, if both measures are<=significancefloor, report their values/bounds without imposing artificial monotonicity. Otherwise the finer measure must decrease. No change of cap/floor in response to outcomes.",
+    "interpretation": "Cap is100times below unchanged physical mass tolerance1e-9; the fixed machine-relative significance floor is a reporting/acceptance convention, not a mathematical whole-solution error bound or a state correction. Raw negative counts/amplitudes remain visible.",
+    "physical_mass_criterion": "Unchanged raw physical residual criterion<1e-9; subtracting grouped e_r or negative artifacts never hides a failed physical budget.",
+    "other_requirements": "Actual callback/status/completion checks, strict retained-stock domain, positive-reference comparison and measured temporal/spatial accuracy remain mandatory. Passing tiny-artifact budgets alone does not select a method."
+  },
+  "predeclared_new_ADI_candidate_clock": {
+    "profile": "candidate160",
+    "initial_startup_s": 800,
+    "initial_first_step_argument": "1e-4*(dt/4)",
+    "post_switch_start_s": 18000,
+    "post_switch_startup_s": 160,
+    "post_switch_first_step_argument": "0.25*1e-4*(dt/4)",
+    "all_fresh_cases_share_actual_clock": true,
+    "physical_source_jump_unsmoothed": true,
+    "reason": "Original160 tolerant-bound screen passed600s near the inlet; strict320 still failed far-tail exact positivity. The explicit tiny-artifact method has no a-priori rationale for a longer window. Select160 before fresh method-PDE outcomes; preserve failed40/160 history.",
+    "failure_action": "Reject/redesign through an explicit new protocol if raw/artifact/accuracy gates fail. No automatic320 tuning or outcome-based clock selection.",
+    "BE_reference_clock": "No full BE reference run authorized; future pilot must pin its grid/time/source clock explicitly and distinguish differences in matched loading histories between methods."
+  },
+  "full_method_PDE_execution_authorized": false,
+  "method_selection_authorized": false,
+  "publication_outputs_authorized": false
+}

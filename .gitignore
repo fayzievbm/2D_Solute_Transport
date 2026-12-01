@@ -8,3 +8,9 @@ local_reproductions/
 runs/repeat_*/
 .DS_Store
 Thumbs.db
+
+# Local output from the revised source and downloadable native data
+revisions/2026-12-01/local_reproductions/
+revisions/2026-12-01/raw_results/
+revisions/2026-12-01/simulation/runs/
+revisions/2026-12-01/simulation/independent_audit/public_reproduction_jobs/

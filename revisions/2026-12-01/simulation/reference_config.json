@@ -1,0 +1,58 @@
+{
+  "status": "Frozen before Step 3 controlled production comparisons",
+  "prepared_user_date": "2026-11-24",
+  "Dref_m2_s": 3.0702707615283295e-05,
+  "Dref_definition": "sum(B*c*cell_area*D_variable)/sum(B*c*cell_area) on the fixed Step2 completed-mobile constant-anisotropic baseline at15h, x<=4m and c/c0>=1e-4; not retuned by mesh or outcome",
+  "variable_cell_coefficient": "D0*(1+exp(-omega_D*x))*(1+4*y/H*(1-y/H))",
+  "reference_time_s": 54000.0,
+  "reference_level": 2,
+  "reference_scenario": "completed_mobile_constant",
+  "reference_subsequent_dt_s": 2.0,
+  "reference_masks": {
+    "0.0001": {
+      "relative_concentration_cutoff": 0.0001,
+      "selected_cell_count": 260545,
+      "selected_area_m2": 2.4225798073615934,
+      "reference_dissolved_inventory_m2": 0.00026688801495968747,
+      "fraction_of_full_reference_dissolved_inventory": 0.9996579250436815,
+      "Dref_m2_s": 3.0702707615283295e-05,
+      "weighted_reference_pore_speed_m_s": 3.728599907108452e-06,
+      "selected_D_min_m2_s": 1.0517531324296581e-05,
+      "selected_D_max_m2_s": 3.998438110192648e-05
+    },
+    "0.001": {
+      "relative_concentration_cutoff": 0.001,
+      "selected_cell_count": 226614,
+      "selected_area_m2": 1.7370476123906378,
+      "reference_dissolved_inventory_m2": 0.0002660727209592953,
+      "fraction_of_full_reference_dissolved_inventory": 0.9966041531878875,
+      "Dref_m2_s": 3.074130119780339e-05,
+      "weighted_reference_pore_speed_m_s": 3.7332017239409152e-06,
+      "selected_D_min_m2_s": 1.1188919214302703e-05,
+      "selected_D_max_m2_s": 3.998438110192648e-05
+    }
+  },
+  "Dref_cutoff_diagnostic_relative_change": 0.0012570090886994123,
+  "passive_desorption_kd_s_inv": 1.8518518518518518e-05,
+  "passive_desorption_anchor": "Illustrative desorption timescale equals the15h observation duration; not an empirical material estimate",
+  "washout_switch_time_s": 18000.0,
+  "duration_s": 54000.0,
+  "washout_boundary": "Uniform prescribed inlet concentration switches fromc0 tozero at exactly5h; water flow unchanged; signed diffusive backflux recorded",
+  "matched_loading_definition": "Match the signed net total inlet flux at every accepted x-stage; the same applied x-flux is reused in both half stages",
+  "matched_inlet_allowed_range": {
+    "minimum": 0.0,
+    "upper_bound": null,
+    "note": "cb above c0 is allowed as a designed matching history, never clipped; record its range"
+  },
+  "inlet_width_m": 0.04,
+  "computational_length_m": 64.0,
+  "common_concentration_scale": "One common dimensionless reference scale for c,ca,cp; adsorbed quantities per reference bulk volume",
+  "hydraulic_storage": "B=theta0+Sp*(p-p0), aqueous storage/decay use B; theta0*D retained in dispersion",
+  "parameter_interpretation": "Controlled illustrative model choices; no physical calibration or validation inferred",
+  "source_sha256": {
+    "reviewer_revision_2026/step2_full15h/independent_audit/final_verified/independent_campaign_analysis.json": "e626daac067a6a2016da9cb6abe33aaab36789d83b00352b9034b30bc9a3df25",
+    "reviewer_revision_2026/step2_full15h/runs/mesh2_dt2/summary.json": "3fca73eb0d90fb988514e803ca9ef2d66f8c3d76791786295a855f33cb5ac60f",
+    "reviewer_revision_2026/step2_full15h/runs/mesh2_dt2/completed_mobile_constant_snapshots.npz": "8f1d236e0c954f8c2dbf184af939266b8d388c57c9c00bcceb501ec32d71cb8e",
+    "reviewer_revision_2026/step2_full15h/runs/mesh2_dt2/flow_snapshots.npz": "3c312edaa479a7d0d1dcf0acb247dda88bf85b1556de20716b4aaeab89e3832e"
+  }
+}
